@@ -9,9 +9,9 @@ const REGISTRY_SCHEMA = 'https://static.modelcontextprotocol.io/schemas/2025-12-
 
 /**
  * @typedef {object} McpServerTransportHttp
- * @property {'http'} type
+ * @property {'streamable-http'|'sse'} type
  * @property {string} url
- * @property {Record<string,string>} [headers]
+ * @property {Record<string,string>} [headers] - Plain header map; serialised as KeyValueInput[] in the registry response
  */
 
 /**
@@ -86,17 +86,25 @@ function toPackage (transport, version) {
 /**
  * Convert an HTTP transport to a registry remote entry.
  *
+ * The MCP Registry spec defines `Transport.headers` as an array of
+ * `KeyValueInput` objects (`[{ name, value }]`), not a plain object map.
+ *
  * @param {McpServerTransportHttp} transport
  * @returns {object|null} Remote entry or null if not HTTP
  */
 function toRemote (transport) {
-  if (transport.type !== 'http') {
+  if (transport.type !== 'streamable-http' && transport.type !== 'sse') {
     return null
   }
 
+  const headers = transport.headers
+    ? Object.entries(transport.headers).map(([name, value]) => ({ name, value }))
+    : null
+
   return {
+    type: transport.type,
     url: transport.url,
-    ...includeIf('headers', transport.headers, transport.headers)
+    ...includeIf('headers', headers?.length, headers)
   }
 }
 
