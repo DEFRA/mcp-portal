@@ -31,5 +31,25 @@
     "status": "active",
     "publishedAt": "2025-04-28T00:00:00Z",
     "updatedAt": "2025-04-28T00:00:00Z"
+  },
+  {
+    "id": "gov.defra.aice/mural-mcp",
+    "title": "Mural MCP Server",
+    "description": "PoC MCP server to serve Mural boards in a LLM friendly format",
+    "version": "latest",
+    "websiteUrl": "",
+    "transports": [
+      {
+        "type": "http",
+        "url": "http://localhost:8085/mcp",
+        "headers": {
+          "Authorization": "Bearer <YourMCPServerToken>"
+        }
+      }
+    ],
+    "channel": "canary",
+    "status": "active",
+    "publishedAt": "2026-05-21T00:00:00Z",
+    "updatedAt": "2026-05-21T00:00:00Z"
   }
 ]
