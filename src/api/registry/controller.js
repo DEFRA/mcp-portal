@@ -35,6 +35,7 @@ function applyCorsHeaders (response) {
  */
 async function listServers (request, h) {
   const { channel = 'stable' } = request.params
+
   const servers = await service.getServers(channel)
   const registryEntries = servers.map(toRegistryEntry)
 
@@ -57,6 +58,7 @@ async function listServers (request, h) {
  */
 function optionsServers (_request, h) {
   const response = h.response().code(statusCodes.HTTP_STATUS_NO_CONTENT)
+
   return applyCorsHeaders(response)
 }
 
@@ -102,6 +104,7 @@ async function getServerVersion (request, h) {
   }
 
   const response = h.response(toRegistryEntry(server)).code(statusCodes.HTTP_STATUS_OK)
+
   return applyCorsHeaders(response)
 }
 

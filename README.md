@@ -1,10 +1,10 @@
-# Defra MCP Registry Portal
+# DDTS Digital Delivery MCP Registry Portal
 
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_mcp-portal&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=DEFRA_mcp-portal)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_mcp-portal&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DEFRA_mcp-portal)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_mcp-portal&metric=coverage)](https://sonarcloud.io/summary/new_code?id=DEFRA_mcp-portal)
 
-Defra's curated registry of approved [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers for use with GitHub Copilot and other AI coding assistants.
+DDTS Digital Delivery's curated registry of approved [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers for use with GitHub Copilot and other AI coding assistants.
 
 - [Overview](#overview)
 - [Key Features](#key-features)
@@ -29,10 +29,10 @@ Defra's curated registry of approved [Model Context Protocol (MCP)](https://mode
 
 The MCP Registry Portal serves two purposes:
 
-1. **Web UI** — A GOV.UK-styled interface where Defra teams can browse the list of approved MCP servers, view their descriptions, transport types, and versions.
-2. **REST API** — An API compliant with the [MCP Registry v0.1 specification](https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json), making approved servers discoverable by compatible MCP clients or AI assistants within Defra.
+1. **Web UI** — A GOV.UK-styled interface where DDTS Digital Delivery teams can browse the list of approved MCP servers, view their descriptions, transport types, and versions.
+2. **REST API** — An API compliant with the [MCP Registry v0.1 specification](https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json), making approved servers discoverable by compatible MCP clients or AI assistants within DDTS Digital Delivery.
 
-Servers are reviewed and approved by the AI Capabilities and Enablement (AICE) team before being listed. Only servers listed here are sanctioned for use within Defra Digital Delivery.
+Servers are reviewed and approved by the AI Capabilities and Enablement (AICE) team before being listed. Only servers listed here are sanctioned for use within DDTS Digital Delivery.
 
 GitHub Copilot organizations can [configure this registry as their allowlist](https://docs.github.com/en/copilot/reference/mcp-allowlist-enforcement) to enforce "Registry only" mode, ensuring all MCP servers are pre-approved before use.
 
@@ -149,7 +149,7 @@ Each server entry follows this shape:
 
 ## API Reference
 
-The API implements the [MCP Registry v0.1 specification](https://modelcontextprotocol.io/registry/about/), allowing GitHub Copilot and other MCP clients within Defra to discover and configure approved servers from this registry.
+The API implements the [MCP Registry v0.1 specification](https://modelcontextprotocol.io/registry/about/), allowing GitHub Copilot and other MCP clients within DDTS Digital Delivery to discover and configure approved servers from this registry.
 
 ### Endpoints
 

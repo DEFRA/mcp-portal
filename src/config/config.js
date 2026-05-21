@@ -45,7 +45,7 @@ const config = convict({
   serviceName: {
     doc: 'Applications Service Name',
     format: String,
-    default: 'Defra MCP Registry'
+    default: 'DDTS Digital Delivery MCP Registry'
   },
   root: {
     doc: 'Project root',

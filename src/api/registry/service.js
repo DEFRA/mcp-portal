@@ -16,6 +16,7 @@ const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
  * @property {object} [repository]
  * @property {object[]} transports
  * @property {string} status - 'active' | 'deprecated' | 'inactive'
+ * @property {boolean} [hidden] - If true, the server is hidden from the homepage UI
  * @property {string} publishedAt
  * @property {string} updatedAt
  */
@@ -30,6 +31,7 @@ const serverSchema = Joi.object({
   transports: Joi.array().items(Joi.object()).min(1).required(),
   channel: Joi.string().valid('stable', 'canary').required(),
   status: Joi.string().valid('active', 'deprecated', 'inactive').required(),
+  hidden: Joi.boolean().default(false).optional(),
   publishedAt: Joi.string().isoDate().required(),
   updatedAt: Joi.string().isoDate().required()
 })
@@ -74,9 +76,11 @@ async function _loadServers () {
  */
 async function getServers (channel) {
   const servers = await _loadServers()
+
   if (channel === 'stable') {
     return servers.filter((s) => s.channel === 'stable')
   }
+
   return servers
 }
 
@@ -89,6 +93,7 @@ async function getServers (channel) {
  */
 async function getServer (id, channel) {
   const servers = await getServers(channel)
+
   return servers.find((s) => s.id === id)
 }
 
@@ -102,6 +107,7 @@ async function getServer (id, channel) {
  */
 async function getServerVersion (id, version, channel) {
   const servers = await getServers(channel)
+
   return servers.find((s) => s.id === id && s.version === version)
 }
 

@@ -13,9 +13,12 @@ async function getRegistry (request, h) {
   const { channel = 'all' } = request.query
 
   const allServers = await getServers()
+
+  const visibleServers = allServers.filter((s) => !s.hidden)
+
   const servers = channel === 'all'
-    ? allServers
-    : allServers.filter((s) => s.channel === channel)
+    ? visibleServers
+    : visibleServers.filter((s) => s.channel === channel)
 
   return h.view('registry/page.njk', { servers, activeChannel: channel })
     .code(statusCodes.HTTP_STATUS_OK)
