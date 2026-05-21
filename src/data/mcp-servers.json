@@ -37,7 +37,7 @@
     "title": "Mural MCP Server",
     "description": "PoC MCP server to serve Mural boards in a LLM friendly format",
     "version": "latest",
-    "websiteUrl": "",
+    "websiteUrl": "http://localhost:8085",
     "transports": [
       {
         "type": "http",
@@ -47,6 +47,7 @@
         }
       }
     ],
+    "hidden": true,
     "channel": "canary",
     "status": "active",
     "publishedAt": "2026-05-21T00:00:00Z",

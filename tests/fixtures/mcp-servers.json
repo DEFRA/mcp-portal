@@ -53,5 +53,30 @@
     "status": "active",
     "publishedAt": "2000-01-01T00:00:00Z",
     "updatedAt": "2000-01-01T00:00:00Z"
+  },
+  {
+    "id": "com.example/test-hidden-server",
+    "title": "Test Hidden Server",
+    "description": "A test MCP server fixture that is hidden from the homepage.",
+    "version": "1.0.0",
+    "websiteUrl": "https://example.com/test-hidden-server",
+    "transports": [
+      {
+        "type": "stdio",
+        "package": {
+          "registryType": "npm",
+          "identifier": "@example/test-hidden-server",
+          "runtimeHint": "npx"
+        },
+        "env": {
+          "TEST_TOKEN": "<token>"
+        }
+      }
+    ],
+    "channel": "stable",
+    "status": "active",
+    "hidden": true,
+    "publishedAt": "2000-01-01T00:00:00Z",
+    "updatedAt": "2000-01-01T00:00:00Z"
   }
 ]

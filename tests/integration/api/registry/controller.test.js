@@ -53,6 +53,16 @@ describe('#registryApiController', () => {
       expect(names).toContain('com.example/test-http-server')
     })
 
+    test('should include hidden servers (hidden flag is UI-only)', async () => {
+      const { result } = await server.inject({
+        method: 'GET',
+        url: '/registry/canary/v0.1/servers'
+      })
+
+      const names = result.servers.map((s) => s.server.name)
+      expect(names).toContain('com.example/test-hidden-server')
+    })
+
     test('should include CORS headers', async () => {
       const { headers } = await server.inject({
         method: 'GET',

@@ -34,13 +34,13 @@ describe('#registryController', () => {
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
     })
 
-    test('should render the Defra MCP Registry heading', async () => {
+    test('should render the DDTS Digital Delivery MCP Registry heading', async () => {
       const { result } = await server.inject({
         method: 'GET',
         url: '/'
       })
 
-      expect(result).toEqual(expect.stringContaining('Defra MCP Registry'))
+      expect(result).toEqual(expect.stringContaining('DDTS Digital Delivery MCP Registry'))
     })
 
     test('should render both server cards by default', async () => {
@@ -109,6 +109,36 @@ describe('#registryController', () => {
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
       expect(result).toEqual(expect.stringContaining('Test Stdio Server'))
       expect(result).toEqual(expect.stringContaining('Test HTTP Server'))
+    })
+  })
+
+  describe('hidden flag', () => {
+    test('should not render servers with hidden: true on the homepage', async () => {
+      const { result, statusCode } = await server.inject({
+        method: 'GET',
+        url: '/'
+      })
+
+      expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
+      expect(result).not.toEqual(expect.stringContaining('Test Hidden Server'))
+    })
+
+    test('should not render hidden servers when filtering by stable channel', async () => {
+      const { result } = await server.inject({
+        method: 'GET',
+        url: '/?channel=stable'
+      })
+
+      expect(result).not.toEqual(expect.stringContaining('Test Hidden Server'))
+    })
+
+    test('should not render hidden servers when filtering by all channels', async () => {
+      const { result } = await server.inject({
+        method: 'GET',
+        url: '/?channel=all'
+      })
+
+      expect(result).not.toEqual(expect.stringContaining('Test Hidden Server'))
     })
   })
 })
