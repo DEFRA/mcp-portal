@@ -28,7 +28,14 @@ const serverSchema = Joi.object({
   version: Joi.string().required(),
   websiteUrl: Joi.string().uri().required(),
   repository: Joi.object().optional(),
-  transports: Joi.array().items(Joi.object()).min(1).required(),
+  transports: Joi.array()
+    .items(
+      Joi.object({
+        type: Joi.string().valid('stdio', 'streamable-http', 'sse').required()
+      }).unknown(true)
+    )
+    .min(1)
+    .required(),
   channel: Joi.string().valid('stable', 'canary').required(),
   status: Joi.string().valid('active', 'deprecated', 'inactive').required(),
   hidden: Joi.boolean().default(false).optional(),
