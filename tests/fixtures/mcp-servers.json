@@ -31,7 +31,7 @@
     "websiteUrl": "https://example.com/test-http-server",
     "transports": [
       {
-        "type": "http",
+        "type": "streamable-http",
         "url": "https://example.com/mcp",
         "headers": {
           "Authorization": "Bearer <token>"

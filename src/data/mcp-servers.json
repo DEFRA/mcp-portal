@@ -7,7 +7,7 @@
     "websiteUrl": "https://docs.sonarsource.com/sonarqube-mcp-server",
     "transports": [
       {
-        "type": "http",
+        "type": "streamable-http",
         "url": "https://api.sonarcloud.io/mcp",
         "headers": {
           "Authorization": "Bearer <YourSonarQubeUserToken>",
@@ -40,7 +40,7 @@
     "websiteUrl": "http://localhost:8085",
     "transports": [
       {
-        "type": "http",
+        "type": "streamable-http",
         "url": "http://localhost:8085/mcp",
         "headers": {
           "Authorization": "Bearer <YourMCPServerToken>"
