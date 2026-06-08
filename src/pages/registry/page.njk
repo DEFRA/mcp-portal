@@ -26,7 +26,8 @@
           This is the tactical DDTS Digital Delivery MCP server registry — a curated list of approved
           Model Context Protocol (MCP) servers that DDTS Digital Delivery teams are permitted to use with
           GitHub Copilot and compatible AI tooling. Servers are reviewed and approved by
-          the AI Capabilities and Enablement (AICE) team before being listed here.
+          the AI Capabilities and Enablement (AICE) team before being listed here. It's your responsibility
+          to ensure servers are properly configured according to best practices.
         </p>
 
         <p class="govuk-body">
@@ -68,7 +69,7 @@
               <strong class="govuk-tag govuk-tag--blue">Stable</strong>
             </dt>
             <dd class="defra-channel-key__desc">
-              Approved and verified MCP servers, safe for use across all DDTS Digital Delivery teams.
+              Approved MCP servers for use within DDTS Digital Delivery, provided you follow configuration best practices.
             </dd>
           </div>
           <div class="defra-channel-key__row">
@@ -92,7 +93,6 @@
 
           <div class="defra-tile-grid" role="list">
             {% for server in servers %}
-              {% set firstTransport = server.transports[0] if server.transports and server.transports | length > 0 else null %}
 
               <div class="defra-tile" role="listitem">
 
@@ -132,14 +132,19 @@
                   <p class="govuk-body defra-tile__body">{{ server.description }}</p>
                 {% endif %}
 
-                {# Version and primary transport type — secondary metadata #}
-                {% if server.version or firstTransport %}
+                {# Version and transports — secondary metadata #}
+                {% if server.version or server.transports %}
                   <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
                     {% if server.version %}
                       <span>v{{ server.version }}</span>
                     {% endif %}
-                    {% if firstTransport %}
-                      <span class="govuk-!-margin-left-2">{{ firstTransport.type | upper }}</span>
+                    {% if server.transports %}
+                      <span class="govuk-!-margin-left-2">
+                        {% for t in server.transports %}
+                          {%- if not loop.first %}, {% endif -%}
+                          {{ t.type | upper }}
+                        {% endfor %}
+                      </span>
                     {% endif %}
                   </p>
                 {% endif %}
