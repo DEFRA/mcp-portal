@@ -1,0 +1,101 @@
+[
+  {
+    "id": "cls-001",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/product-roadmap-2026",
+    "resourceName": "Product roadmap 2026",
+    "tier": "sensitive",
+    "classifiedBy": "jordan.okafor@defra.gov.uk",
+    "classifiedAt": "2026-06-10T10:00:00Z"
+  },
+  {
+    "id": "cls-002",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/team-retrospective-jul-2026",
+    "resourceName": "Team retrospective — July 2026",
+    "tier": "standard",
+    "classifiedBy": "jordan.okafor@defra.gov.uk",
+    "classifiedAt": "2026-07-01T10:00:00Z"
+  },
+  {
+    "id": "cls-003",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/accessibility-audit-2026",
+    "resourceName": "Accessibility audit 2026",
+    "tier": "standard",
+    "classifiedBy": "casey.webb@defra.gov.uk",
+    "classifiedAt": "2026-06-20T14:00:00Z"
+  },
+  {
+    "id": "cls-004",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/data-strategy-2026",
+    "resourceName": "Data strategy 2026",
+    "tier": "sensitive",
+    "classifiedBy": "jordan.okafor@defra.gov.uk",
+    "classifiedAt": "2026-05-15T09:00:00Z"
+  },
+  {
+    "id": "cls-005",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/infrastructure-planning",
+    "resourceName": "Infrastructure planning",
+    "tier": "sensitive",
+    "classifiedBy": "jordan.okafor@defra.gov.uk",
+    "classifiedAt": "2026-05-20T11:00:00Z"
+  },
+  {
+    "id": "cls-006",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/user-research-synthesis",
+    "resourceName": "User research synthesis",
+    "tier": "standard",
+    "classifiedBy": "casey.webb@defra.gov.uk",
+    "classifiedAt": "2026-07-10T15:00:00Z"
+  },
+  {
+    "id": "cls-007",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/onboarding-template",
+    "resourceName": "Onboarding template",
+    "tier": null,
+    "classifiedBy": null,
+    "classifiedAt": null
+  },
+  {
+    "id": "cls-008",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/finance-forecast-q3",
+    "resourceName": "Finance forecast Q3 2026",
+    "tier": null,
+    "classifiedBy": null,
+    "classifiedAt": null
+  },
+  {
+    "id": "cls-009",
+    "serverId": "gov.defra.aice/mural-mcp",
+    "resourceIdentifier": "room/policy-briefing-nov",
+    "resourceName": "Policy briefing — November",
+    "tier": null,
+    "classifiedBy": null,
+    "classifiedAt": null
+  },
+  {
+    "id": "cls-010",
+    "serverId": "gov.defra.aice/msgraph-mcp",
+    "resourceIdentifier": "mailbox/shared-ddts-leadership@defra.gov.uk",
+    "resourceName": "DDTS Leadership shared mailbox",
+    "tier": null,
+    "classifiedBy": null,
+    "classifiedAt": null
+  },
+  {
+    "id": "cls-011",
+    "serverId": "gov.defra.aice/msgraph-mcp",
+    "resourceIdentifier": "mailbox/aice-team@defra.gov.uk",
+    "resourceName": "AICE team mailbox",
+    "tier": "standard",
+    "classifiedBy": "jordan.okafor@defra.gov.uk",
+    "classifiedAt": "2026-07-01T09:00:00Z"
+  }
+]

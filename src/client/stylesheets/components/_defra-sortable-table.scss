@@ -1,0 +1,25 @@
+// Sortable table column headers (MOJ-inspired)
+
+.defra-sortable-table {
+  th[aria-sort] {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+
+    &::after {
+      content: ' ↕';
+      color: govuk-colour('secondary-text-colour');
+      font-size: 0.75rem;
+    }
+
+    &[aria-sort="ascending"]::after {
+      content: ' ↑';
+      color: govuk-colour('black');
+    }
+
+    &[aria-sort="descending"]::after {
+      content: ' ↓';
+      color: govuk-colour('black');
+    }
+  }
+}

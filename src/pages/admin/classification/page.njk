@@ -1,0 +1,57 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set pageTitle = 'Sensitivity levels' %}
+{% set page = 'admin' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <h1 class="govuk-heading-l">Sensitivity levels</h1>
+
+    {% if unclassified | length > 0 %}
+      {{ govukNotificationBanner({
+        type: "important",
+        titleText: "Triage queue",
+        html: "<p class='govuk-body'><strong>" + unclassified | length + " resource" + ("s" if unclassified | length != 1) + "</strong> are waiting to be classified. Unclassified resources default to the most restricted access level and cannot be accessed until you assign a sensitivity level.</p>"
+      }) }}
+    {% else %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: "<p class='govuk-body'>All resources have been classified.</p>"
+      }) }}
+    {% endif %}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Resources by server</h2>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th class="govuk-table__header" scope="col">Server</th>
+          <th class="govuk-table__header" scope="col">Unclassified</th>
+          <th class="govuk-table__header" scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for server in servers %}
+          {% set serverUnclassified = unclassified | selectattr("serverId", "equalto", server.id) | list %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">{{ server.title }}</td>
+            <td class="govuk-table__cell">
+              {% if serverUnclassified | length > 0 %}
+                <strong class="govuk-tag govuk-tag--red">{{ serverUnclassified | length }} waiting</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--green">All classified</strong>
+              {% endif %}
+            </td>
+            <td class="govuk-table__cell">
+              <a class="govuk-link" href="/admin/classification/{{ server.id | replace("/", "~") }}">Manage</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </div>
+{% endblock %}

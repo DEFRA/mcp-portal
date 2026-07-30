@@ -1,0 +1,32 @@
+[
+  {
+    "id": "client-claude-code",
+    "name": "Claude Code",
+    "description": "Anthropic Claude Code CLI — authorised for developer use within DDTS Digital Delivery",
+    "trustedServers": [
+      { "serverId": "com.sonarsource/sonarqube-mcp-server", "maxTier": "standard" },
+      { "serverId": "gov.defra.aice/mural-mcp", "maxTier": "sensitive" },
+      { "serverId": "gov.defra.aice/msgraph-mcp", "maxTier": "standard" }
+    ],
+    "registeredAt": "2026-05-01T00:00:00Z",
+    "registeredBy": "jordan.okafor@defra.gov.uk"
+  },
+  {
+    "id": "client-github-copilot",
+    "name": "GitHub Copilot",
+    "description": "GitHub Copilot IDE integration — approved for production and testing organisations",
+    "trustedServers": [
+      { "serverId": "com.sonarsource/sonarqube-mcp-server", "maxTier": "standard" }
+    ],
+    "registeredAt": "2026-04-15T00:00:00Z",
+    "registeredBy": "jordan.okafor@defra.gov.uk"
+  },
+  {
+    "id": "client-vscode-copilot",
+    "name": "VS Code Copilot",
+    "description": "VS Code Copilot extension — limited trust pending full review",
+    "trustedServers": [],
+    "registeredAt": "2026-07-01T00:00:00Z",
+    "registeredBy": "casey.webb@defra.gov.uk"
+  }
+]

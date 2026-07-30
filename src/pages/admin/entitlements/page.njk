@@ -1,0 +1,48 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'Entitlements' %}
+{% set page = 'admin' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <h1 class="govuk-heading-l">Entitlements</h1>
+
+    <p class="govuk-body">
+      Read-only view of who has been granted access to each MCP server. This data reflects what is held in Entra ID. To change access, contact the Entra ID team.
+    </p>
+
+    {% if rows | length > 0 %}
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="col">Person</th>
+            <th class="govuk-table__header" scope="col">Server</th>
+            <th class="govuk-table__header" scope="col">Access level</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for row in rows %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">
+                {{ row.persona.displayName }}<br>
+                <span class="govuk-body-s">{{ row.persona.email }}</span>
+              </td>
+              <td class="govuk-table__cell">
+                <a class="govuk-link" href="/servers/{{ row.urlId }}">{{ row.server.title }}</a>
+              </td>
+              <td class="govuk-table__cell">
+                <strong class="govuk-tag {% if row.tier == 'sensitive' %}govuk-tag--red{% else %}govuk-tag--green{% endif %}">
+                  {{ row.tier | capitalize }}
+                </strong>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="govuk-body">No entitlements found.</p>
+    {% endif %}
+
+  </div>
+{% endblock %}

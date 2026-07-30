@@ -1,0 +1,71 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageTitle = client.name %}
+{% set page = 'admin' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">App</span>
+        <h1 class="govuk-heading-l">{{ client.name }}</h1>
+
+        <p class="govuk-body">{{ client.description }}</p>
+
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "Registered" }, value: { text: client.registeredAt | truncate(10, true, "") } },
+            { key: { text: "Registered by" }, value: { text: client.registeredBy } }
+          ]
+        }) }}
+
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">Trusted access</h2>
+        <p class="govuk-body govuk-body-s">
+          Effective access is the intersection of a user's own access level and this app's trusted level.
+          A user with Sensitive access using an app trusted only at Standard level gets Standard effective access.
+        </p>
+
+        {% if client.trustedServers | length > 0 %}
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" scope="col">Server</th>
+                <th class="govuk-table__header" scope="col">Maximum access level</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for trust in client.trustedServers %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">
+                    {% if serverMap[trust.serverId] %}
+                      <a class="govuk-link" href="/servers/{{ trust.serverId | replace("/", "~") }}">{{ serverMap[trust.serverId].title }}</a>
+                    {% else %}
+                      <code>{{ trust.serverId }}</code>
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">
+                    <strong class="govuk-tag {% if trust.maxTier == 'sensitive' %}govuk-tag--red{% else %}govuk-tag--green{% endif %}">
+                      {{ trust.maxTier | capitalize }}
+                    </strong>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="govuk-body">This app is not trusted to access any servers.</p>
+        {% endif %}
+
+        {{ govukButton({
+          text: "Back to apps",
+          href: "/admin/clients",
+          classes: "govuk-button--secondary"
+        }) }}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -40,7 +40,22 @@ const serverSchema = Joi.object({
   status: Joi.string().valid('active', 'deprecated', 'inactive').required(),
   hidden: Joi.boolean().default(false).optional(),
   publishedAt: Joi.string().isoDate().required(),
-  updatedAt: Joi.string().isoDate().required()
+  updatedAt: Joi.string().isoDate().required(),
+  portal: Joi.object({
+    authType: Joi.string().valid('entra', 'third-party', 'self-service').required(),
+    upstreamService: Joi.string().required(),
+    accessMailbox: Joi.string().email({ tlds: { allow: false } }).required(),
+    oauthProvider: Joi.string().optional(),
+    oauthConsentUrl: Joi.string().optional(),
+    tiers: Joi.array().items(
+      Joi.object({
+        id: Joi.string().required(),
+        name: Joi.string().required(),
+        description: Joi.string().required(),
+        entraGroup: Joi.string().optional()
+      })
+    ).min(1).required()
+  }).optional()
 })
 
 const serversSchema = Joi.array().items(serverSchema).min(1).required()

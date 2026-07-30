@@ -1,0 +1,62 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{% set pageTitle = 'Check MCP connection — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">{{ server.title }}</span>
+        <h1 class="govuk-heading-l">Check MCP connection</h1>
+
+        {% if result == 'success' %}
+          {{ govukPanel({
+            titleText: "MCP connection verified",
+            html: server.title + " is reachable and responding correctly."
+          }) }}
+          <p class="govuk-body govuk-!-margin-top-4">
+            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Return to access checks</a>
+          </p>
+          <p class="govuk-body">
+            <a class="govuk-link" href="/servers/{{ urlId }}/client-setup">View client setup instructions</a>
+          </p>
+
+        {% elif result == 'failed' %}
+          {{ govukErrorSummary({
+            titleText: "Connection check failed",
+            errorList: [
+              {
+                text: "The portal could not reach " + server.title + " with your credentials. Check that your access has been granted and your account is linked, then try again."
+              }
+            ]
+          }) }}
+          <p class="govuk-body">If the problem continues, contact the AICE team via <a class="govuk-link" href="{{ aceSlackChannel }}">#ask-ace</a>.</p>
+          <form method="post" action="/servers/{{ urlId }}/check-mcp">
+            {{ govukButton({ text: "Try again", classes: "govuk-button--secondary" }) }}
+          </form>
+          <p class="govuk-body govuk-!-margin-top-2">
+            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+          </p>
+
+        {% else %}
+          {{ govukInsetText({
+            html: "This check connects to " + server.title + " using your credentials and verifies the server responds correctly. It does not make any changes to your data."
+          }) }}
+          <form method="post" action="/servers/{{ urlId }}/check-mcp">
+            {{ govukButton({ text: "Run connection check" }) }}
+          </form>
+          <p class="govuk-body govuk-!-margin-top-2">
+            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+          </p>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% set pageTitle = 'Disconnect — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">{{ server.title }}</span>
+        <h1 class="govuk-heading-l">Disconnect your {{ server.portal.upstreamService }} account</h1>
+
+        {% call govukWarningText({ iconFallbackText: "Warning" }) %}
+          Disconnecting will remove your linked {{ server.portal.upstreamService }} account from this service. You will no longer be able to use this MCP server until you link your account again.
+        {% endcall %}
+
+        <p class="govuk-body">
+          This will not affect your {{ server.portal.upstreamService }} account itself — only the stored connection in the MCP Portal.
+        </p>
+
+        <form method="post" action="/servers/{{ urlId }}/disconnect">
+          {{ govukButton({
+            text: "Disconnect my account",
+            classes: "govuk-button--warning"
+          }) }}
+        </form>
+
+        <p class="govuk-body">
+          <a class="govuk-link" href="/servers/{{ urlId }}">Cancel</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

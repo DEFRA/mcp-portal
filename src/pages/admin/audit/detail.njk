@@ -1,0 +1,43 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageTitle = 'Audit event ' + event.id %}
+{% set page = 'admin' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">Audit log</span>
+        <h1 class="govuk-heading-l">Event detail</h1>
+
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "Event ID" }, value: { text: event.id } },
+            { key: { text: "Time" }, value: { text: event.timestamp } },
+            { key: { text: "Person" }, value: { text: event.displayNameAtTime + " (" + event.userId + ")" } },
+            { key: { text: "Server" }, value: { html: '<a class="govuk-link" href="/servers/' + event.serverId | replace("/", "~") + '">' + event.serverTitle + "</a>" } },
+            { key: { text: "Tool called" }, value: { html: "<code>" + event.toolName + "</code>" } },
+            { key: { text: "Resource accessed" }, value: { html: "<code>" + event.upstreamResource + "</code>" } },
+            { key: { text: "App" }, value: { text: event.clientName + " (" + event.clientId + ")" } },
+            { key: { text: "Access level" }, value: { text: event.tier | capitalize } },
+            {
+              key: { text: "Outcome" },
+              value: { html: '<strong class="govuk-tag ' + ("govuk-tag--green" if event.outcome == "allowed" else "govuk-tag--red") + '">' + event.outcome | capitalize + "</strong>" }
+            },
+            { key: { text: "Reason denied" }, value: { text: event.denialReason } } if event.denialReason
+          ] | reject("undefined") | list
+        }) }}
+
+        {{ govukButton({
+          text: "Back to audit log",
+          href: "/admin/audit",
+          classes: "govuk-button--secondary"
+        }) }}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

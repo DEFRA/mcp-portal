@@ -1,0 +1,46 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageTitle = 'Register new app' %}
+{% set page = 'admin' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">Apps</span>
+        <h1 class="govuk-heading-l">Register new app</h1>
+
+        {% if errors %}
+          {{ govukErrorSummary({ titleText: "There is a problem", errorList: errors }) }}
+        {% endif %}
+
+        <form method="post" action="/admin/clients/new">
+          {{ govukInput({
+            label: { text: "App name", isPageHeading: false, classes: "govuk-label--m" },
+            id: "name",
+            name: "name",
+            value: values.name if values else "",
+            errorMessage: { text: "Enter a name" } if errors
+          }) }}
+
+          {{ govukTextarea({
+            label: { text: "Description", classes: "govuk-label--m" },
+            id: "description",
+            name: "description",
+            value: values.description if values else "",
+            hint: { text: "Briefly describe what this app is and who uses it." }
+          }) }}
+
+          {{ govukButton({ text: "Register app" }) }}
+          <p class="govuk-body"><a class="govuk-link" href="/admin/clients">Cancel</a></p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

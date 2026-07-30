@@ -1,0 +1,55 @@
+// Persona picker grid for the prototype sign-in page
+
+.defra-persona-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 40.0525em) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.defra-persona-card {
+  display: block;
+  position: relative;
+  border: 2px solid govuk-colour('mid-grey');
+  padding: 16px;
+  cursor: pointer;
+  background-color: govuk-colour('white');
+  transition: border-color 0.1s ease-out, background-color 0.1s ease-out, box-shadow 0.1s ease-out;
+
+  &:hover {
+    border-color: govuk-colour('black');
+    background-color: govuk-colour('light-grey');
+  }
+
+  &:has(input:checked) {
+    border: 4px solid govuk-colour('black');
+    background-color: govuk-colour('light-grey');
+    box-shadow: inset 4px 0 0 0 govuk-colour('blue');
+    padding: 14px 14px 14px 12px;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name {
+    display: block;
+    color: govuk-colour('black');
+  }
+
+  &__role {
+    align-self: flex-start;
+  }
+
+  &__desc {
+    display: block;
+    color: govuk-colour('secondary-text-colour');
+  }
+}

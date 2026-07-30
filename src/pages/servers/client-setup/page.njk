@@ -1,0 +1,92 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{% set pageTitle = 'Client setup — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">{{ server.title }}</span>
+        <h1 class="govuk-heading-l">Set up your client</h1>
+
+        <p class="govuk-body">Use the configuration below to connect your AI assistant to {{ server.title }}.</p>
+
+        {% if claudeCodeConfig %}
+          <h2 class="govuk-heading-m">Claude Code</h2>
+          <p class="govuk-body">Add the following to your Claude Code MCP configuration:</p>
+
+          <div class="defra-copy-button" data-copy-target="claude-code-config">
+            <code class="defra-copy-button__code-block" id="claude-code-config">{{ claudeCodeConfig }}</code>
+            <button
+              class="govuk-button govuk-button--secondary defra-copy-button__button"
+              type="button"
+              data-copy-button
+            >Copy</button>
+          </div>
+
+          <p class="govuk-body govuk-!-margin-top-3 govuk-body-s">
+            You can also run: <code>claude mcp add {{ server.title | lower | replace(' ', '-') }} --transport http {{ httpTransport.url }}</code>
+          </p>
+        {% endif %}
+
+        {% if httpTransport %}
+          <h2 class="govuk-heading-m govuk-!-margin-top-6">Server URL</h2>
+          <p class="govuk-body">Use this URL to connect any compatible MCP client:</p>
+          <div class="defra-copy-button" data-copy-target="server-url">
+            <code class="defra-copy-button__code-block" id="server-url">{{ httpTransport.url }}</code>
+            <button
+              class="govuk-button govuk-button--secondary defra-copy-button__button"
+              type="button"
+              data-copy-button
+            >Copy</button>
+          </div>
+
+          {% if httpTransport.headers %}
+            <h2 class="govuk-heading-m govuk-!-margin-top-6">Required headers</h2>
+            <p class="govuk-body">Include these headers in requests to the server:</p>
+            <dl class="govuk-summary-list">
+              {% for key, value in httpTransport.headers %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key"><code>{{ key }}</code></dt>
+                  <dd class="govuk-summary-list__value"><code>{{ value }}</code></dd>
+                </div>
+              {% endfor %}
+            </dl>
+          {% endif %}
+        {% endif %}
+
+        {% if stdioTransport %}
+          <h2 class="govuk-heading-m govuk-!-margin-top-6">Docker / stdio configuration</h2>
+          {{ govukInsetText({
+            text: "The stdio transport requires Docker to be installed on your machine."
+          }) }}
+          {% if stdioTransport.package %}
+            <p class="govuk-body">Image: <code>{{ stdioTransport.package.identifier }}</code></p>
+          {% endif %}
+          {% if stdioTransport.env %}
+            <p class="govuk-body">Required environment variables:</p>
+            <dl class="govuk-summary-list">
+              {% for key, value in stdioTransport.env %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key"><code>{{ key }}</code></dt>
+                  <dd class="govuk-summary-list__value"><code>{{ value }}</code></dd>
+                </div>
+              {% endfor %}
+            </dl>
+          {% endif %}
+        {% endif %}
+
+        {{ govukButton({
+          text: "Back to " + server.title,
+          href: "/servers/" + urlId,
+          classes: "govuk-button--secondary govuk-!-margin-top-4"
+        }) }}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

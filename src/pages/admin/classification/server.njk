@@ -1,0 +1,65 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageTitle = 'Sensitivity levels — ' + server.title %}
+{% set page = 'admin' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <span class="govuk-caption-l">Sensitivity levels</span>
+    <h1 class="govuk-heading-l">{{ server.title }}</h1>
+
+    <p class="govuk-body">
+      Unclassified resources are blocked by default — assign a sensitivity level to make them accessible.
+    </p>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th class="govuk-table__header" scope="col">Resource</th>
+          <th class="govuk-table__header" scope="col">Sensitivity level</th>
+          <th class="govuk-table__header" scope="col">Classified by</th>
+          <th class="govuk-table__header" scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for resource in resources %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">
+              <span class="govuk-body-s">{{ resource.resourceName }}</span><br>
+              <code class="govuk-body-s">{{ resource.resourceIdentifier }}</code>
+            </td>
+            <td class="govuk-table__cell">
+              {% if resource.tier %}
+                <strong class="govuk-tag {% if resource.tier == 'sensitive' %}govuk-tag--red{% else %}govuk-tag--green{% endif %}">
+                  {{ resource.tier | capitalize }}
+                </strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Unclassified</strong>
+              {% endif %}
+            </td>
+            <td class="govuk-table__cell govuk-body-s">{{ resource.classifiedBy if resource.classifiedBy else "—" }}</td>
+            <td class="govuk-table__cell">
+              <form method="post" action="/admin/classification/{{ urlId }}/{{ resource.id }}" style="display:flex; gap:8px; align-items:center;">
+                <select class="govuk-select govuk-!-font-size-16" name="tier" aria-label="Sensitivity level for {{ resource.resourceName }}">
+                  <option value="standard" {% if resource.tier == 'standard' %}selected{% endif %}>Standard</option>
+                  <option value="sensitive" {% if resource.tier == 'sensitive' %}selected{% endif %}>Sensitive</option>
+                </select>
+                <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-font-size-16" type="submit">Save</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {{ govukButton({
+      text: "Back to sensitivity levels",
+      href: "/admin/classification",
+      classes: "govuk-button--secondary"
+    }) }}
+
+  </div>
+{% endblock %}

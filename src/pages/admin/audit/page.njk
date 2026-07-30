@@ -1,0 +1,125 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set pageTitle = 'Audit log' %}
+{% set page = 'admin' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <h1 class="govuk-heading-l">Audit log</h1>
+
+    <div class="defra-filter-layout">
+
+      {# Filter panel #}
+      <aside class="defra-filter-panel" aria-label="Filter audit events">
+        <h2 class="defra-filter-panel__heading">Filter</h2>
+
+        <form method="get" action="/admin/audit">
+          <div class="defra-filter-panel__group">
+            <label class="defra-filter-panel__group-label" for="filter-user">Person</label>
+            <select class="govuk-select" id="filter-user" name="userId">
+              <option value="">All people</option>
+              {% for user in users %}
+                <option value="{{ user.id }}" {% if filters.userId == user.id %}selected{% endif %}>{{ user.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="defra-filter-panel__group">
+            <label class="defra-filter-panel__group-label" for="filter-server">Server</label>
+            <select class="govuk-select" id="filter-server" name="serverId">
+              <option value="">All servers</option>
+              {% for server in servers %}
+                <option value="{{ server.id }}" {% if filters.serverId == server.id %}selected{% endif %}>{{ server.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="defra-filter-panel__group">
+            <label class="defra-filter-panel__group-label" for="filter-client">App</label>
+            <select class="govuk-select" id="filter-client" name="clientId">
+              <option value="">All apps</option>
+              {% for client in clients %}
+                <option value="{{ client.id }}" {% if filters.clientId == client.id %}selected{% endif %}>{{ client.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="defra-filter-panel__group">
+            <label class="defra-filter-panel__group-label" for="filter-outcome">Outcome</label>
+            <select class="govuk-select" id="filter-outcome" name="outcome">
+              <option value="">All outcomes</option>
+              <option value="allowed" {% if filters.outcome == 'allowed' %}selected{% endif %}>Allowed</option>
+              <option value="denied" {% if filters.outcome == 'denied' %}selected{% endif %}>Denied</option>
+            </select>
+          </div>
+
+          {{ govukButton({ text: "Apply filters", classes: "govuk-button--secondary" }) }}
+          <p class="govuk-body-s"><a class="govuk-link" href="/admin/audit">Clear filters</a></p>
+        </form>
+      </aside>
+
+      {# Results #}
+      <div>
+        <p class="defra-results-count" aria-live="polite">{{ total }} result{{ "s" if total != 1 }}</p>
+
+        {% if events and events | length > 0 %}
+          <div class="govuk-table-wrapper">
+            <table class="govuk-table defra-sortable-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" scope="col">Time</th>
+                  <th class="govuk-table__header" scope="col">Person</th>
+                  <th class="govuk-table__header" scope="col">Server</th>
+                  <th class="govuk-table__header" scope="col">Tool</th>
+                  <th class="govuk-table__header" scope="col">App</th>
+                  <th class="govuk-table__header" scope="col">Outcome</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                {% for event in events %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell govuk-body-s">
+                      <a class="govuk-link" href="/admin/audit/{{ event.id }}">
+                        {{ event.timestamp | replace("T", " ") | replace("Z", "") | truncate(16, true, "") }}
+                      </a>
+                    </td>
+                    <td class="govuk-table__cell govuk-body-s">{{ event.displayNameAtTime }}</td>
+                    <td class="govuk-table__cell govuk-body-s">{{ event.serverTitle }}</td>
+                    <td class="govuk-table__cell govuk-body-s"><code>{{ event.toolName }}</code></td>
+                    <td class="govuk-table__cell govuk-body-s">{{ event.clientName }}</td>
+                    <td class="govuk-table__cell">
+                      {% if event.outcome == 'allowed' %}
+                        <strong class="govuk-tag govuk-tag--green">Allowed</strong>
+                      {% else %}
+                        <strong class="govuk-tag govuk-tag--red">Denied</strong>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          {% if totalPages > 1 %}
+            {{ govukPagination({
+              previous: { href: "/admin/audit?page=" + (page - 1) } if page > 1,
+              next: { href: "/admin/audit?page=" + (page + 1) } if page < totalPages,
+              items: []
+            }) }}
+          {% endif %}
+
+        {% else %}
+          <p class="govuk-body">No audit events match the current filters.</p>
+        {% endif %}
+      </div>
+
+    </div>
+
+  </div>
+{% endblock %}

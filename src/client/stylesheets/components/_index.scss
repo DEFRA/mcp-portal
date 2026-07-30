@@ -1,10 +1,16 @@
 @use 'defra-header';
 @use 'defra-footer';
 @use 'defra-layout';
-@use 'defra-navigation'; 
+@use 'defra-navigation';
 @use 'defra-service-navigation';
 @use 'defra-tiles';
 @use 'defra-filter-chips';
 @use 'defra-channel-key';
 @use 'landing-page';
 @use 'tech-radar';
+@use 'defra-persona-picker';
+@use 'defra-status-banner';
+@use 'defra-copy-button';
+@use 'defra-filter-panel';
+@use 'defra-sortable-table';
+@use 'defra-check-steps';

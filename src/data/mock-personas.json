@@ -1,0 +1,30 @@
+[
+  {
+    "id": "persona-alex",
+    "displayName": "Alex Taylor",
+    "email": "alex.taylor@defra.gov.uk",
+    "role": "user",
+    "description": "New user — no access to any MCP servers yet"
+  },
+  {
+    "id": "persona-sam",
+    "displayName": "Sam Chen",
+    "email": "sam.chen@defra.gov.uk",
+    "role": "user",
+    "description": "Has access to SonarQube; mid-setup on Mural (request sent, not yet verified)"
+  },
+  {
+    "id": "persona-jordan",
+    "displayName": "Jordan Okafor",
+    "email": "jordan.okafor@defra.gov.uk",
+    "role": "admin",
+    "description": "Admin — can access all governance screens. Also has full access to all servers."
+  },
+  {
+    "id": "persona-casey",
+    "displayName": "Casey Webb",
+    "email": "casey.webb@defra.gov.uk",
+    "role": "admin",
+    "description": "Admin with an orphaned linked account — Mural access was revoked but the linked account remains."
+  }
+]

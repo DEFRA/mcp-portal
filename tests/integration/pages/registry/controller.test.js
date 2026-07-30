@@ -34,13 +34,13 @@ describe('#registryController', () => {
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
     })
 
-    test('should render the DDTS Digital Delivery MCP Registry heading', async () => {
+    test('should render the Digital Delivery MCP Portal heading', async () => {
       const { result } = await server.inject({
         method: 'GET',
         url: '/'
       })
 
-      expect(result).toEqual(expect.stringContaining('DDTS Digital Delivery MCP Registry'))
+      expect(result).toEqual(expect.stringContaining('Digital Delivery MCP Portal'))
     })
 
     test('should render both server cards by default', async () => {
@@ -53,13 +53,13 @@ describe('#registryController', () => {
       expect(result).toEqual(expect.stringContaining('Test HTTP Server'))
     })
 
-    test('should render the About this registry section', async () => {
+    test('should render the About this portal section', async () => {
       const { result } = await server.inject({
         method: 'GET',
         url: '/'
       })
 
-      expect(result).toEqual(expect.stringContaining('About this registry'))
+      expect(result).toEqual(expect.stringContaining('About this portal'))
     })
 
     test('should render channel filter controls', async () => {

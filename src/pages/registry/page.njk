@@ -6,11 +6,10 @@
 {% block content %}
   <div class="defra-hero">
     <div class="govuk-width-container">
-      <h1 class="govuk-heading-xl">DDTS Digital Delivery MCP Registry</h1>
+      <h1 class="govuk-heading-xl">Digital Delivery MCP Portal</h1>
       <p class="govuk-body-l">
-        DDTS Digital Delivery's approved list of Model Context Protocol (MCP) servers for use with GitHub Copilot
-        and other AI coding assistants. Only servers listed here are sanctioned for use within
-        DDTS Digital Delivery.
+        Manage and verify your access to approved Model Context Protocol (MCP) servers
+        for use with GitHub Copilot and other AI coding assistants.
       </p>
     </div>
   </div>
@@ -20,19 +19,18 @@
     <div class="govuk-grid-row govuk-!-margin-top-6">
       <div class="govuk-grid-column-two-thirds">
 
-        <h2 class="govuk-heading-m">About this registry</h2>
+        <h2 class="govuk-heading-m">About this portal</h2>
 
         <p class="govuk-body">
-          This is the tactical DDTS Digital Delivery MCP server registry — a curated list of approved
-          Model Context Protocol (MCP) servers that DDTS Digital Delivery teams are permitted to use with
-          GitHub Copilot and compatible AI tooling. Servers are reviewed and approved by
-          the AI Capabilities and Enablement (AICE) team before being listed here.
+          This portal manages access to approved Model Context Protocol (MCP) servers for
+          DDTS Digital Delivery teams. Servers are reviewed and approved by the AI Capabilities
+          and Enablement (AICE) team. Sign in to request access, verify your entitlements,
+          and check your MCP connections are working end-to-end.
         </p>
 
         <p class="govuk-body">
-          The registry API is publicly available and is compliant with the v0.1 MCP registry
-          specification, meaning approved servers are discoverable by any compatible MCP client
-          or AI assistant configured to use this registry.
+          The portal's registry API is compliant with the v0.1 MCP registry specification,
+          meaning approved servers are discoverable by compatible MCP clients and AI assistants.
           <a class="govuk-link" href="/getting-started">Find out how to configure GitHub Copilot and request new servers.</a>
         </p>
 
@@ -96,11 +94,6 @@
 
               <div class="defra-tile" role="listitem">
 
-                {#
-                  Status and channel badges: rendered as non-interactive <strong> elements.
-                  They sit visually above the heading but are covered by the defra-tile__link::after
-                  pseudo-element (full-card click target), which is correct — badges are not links.
-                #}
                 <div class="govuk-!-margin-bottom-2">
                   {% if server.status == 'active' %}
                     <strong class="govuk-tag govuk-tag--green govuk-!-margin-right-1">Active</strong>
@@ -112,20 +105,17 @@
                   {% endif %}
                 </div>
 
-                {#
-                  Heading link — the only interactive element in the card.
-                  The defra-tile__link::after pseudo-element stretches this link's click target
-                  across the entire card, giving mouse/touch users a large hit area while keeping
-                  the accessible link name concise (just the server title) for screen readers.
-                  Opens in a new tab because it points to an external site.
-                #}
                 <h2 class="govuk-heading-m defra-tile__title">
-                  <a
-                    class="defra-tile__link"
-                    href="{{ server.websiteUrl }}"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >{{ server.title }}</a>
+                  {% if currentUser %}
+                    <a class="defra-tile__link" href="/servers/{{ server.id | replace('/', '~') }}">{{ server.title }}</a>
+                  {% else %}
+                    <a
+                      class="defra-tile__link"
+                      href="{{ server.websiteUrl }}"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >{{ server.title }}</a>
+                  {% endif %}
                 </h2>
 
                 {% if server.description %}

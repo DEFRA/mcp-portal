@@ -61,9 +61,10 @@ const viewPlugin = {
       getAssetPath,
       serviceName,
       aceSlackChannel,
-      // Blankie generates nonces when configured with generateNonces: true
-      // Returns { script, style } when enabled, undefined otherwise
-      cspNonce: request?.plugins?.blankie?.nonces
+      cspNonce: request?.plugins?.blankie?.nonces,
+      currentUser: (() => {
+        try { return request?.yar?.get('user') ?? null } catch { return null }
+      })()
     })
   }
 }

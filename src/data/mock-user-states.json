@@ -1,0 +1,86 @@
+{
+  "persona-alex": [],
+  "persona-sam": [
+    {
+      "serverId": "com.sonarsource/sonarqube-mcp-server",
+      "entitled": true,
+      "entitledTier": "standard",
+      "connected": true,
+      "connectedAt": "2026-06-15T10:23:00Z",
+      "requestSent": true,
+      "requestSentAt": "2026-06-10T09:00:00Z",
+      "mcpVerified": false,
+      "mcpCheckFailed": false
+    },
+    {
+      "serverId": "gov.defra.aice/mural-mcp",
+      "entitled": false,
+      "entitledTier": null,
+      "connected": false,
+      "connectedAt": null,
+      "requestSent": true,
+      "requestSentAt": "2026-07-25T14:30:00Z",
+      "mcpVerified": false,
+      "mcpCheckFailed": false
+    }
+  ],
+  "persona-jordan": [
+    {
+      "serverId": "com.sonarsource/sonarqube-mcp-server",
+      "entitled": true,
+      "entitledTier": "standard",
+      "connected": true,
+      "connectedAt": "2026-05-01T08:00:00Z",
+      "requestSent": true,
+      "requestSentAt": "2026-04-28T10:00:00Z",
+      "mcpVerified": true,
+      "mcpCheckFailed": false
+    },
+    {
+      "serverId": "gov.defra.aice/mural-mcp",
+      "entitled": true,
+      "entitledTier": "sensitive",
+      "connected": true,
+      "connectedAt": "2026-06-01T09:00:00Z",
+      "requestSent": true,
+      "requestSentAt": "2026-05-28T10:00:00Z",
+      "mcpVerified": true,
+      "mcpCheckFailed": false
+    },
+    {
+      "serverId": "gov.defra.aice/msgraph-mcp",
+      "entitled": true,
+      "entitledTier": "standard",
+      "connected": null,
+      "connectedAt": null,
+      "requestSent": true,
+      "requestSentAt": "2026-05-01T10:00:00Z",
+      "mcpVerified": true,
+      "mcpCheckFailed": false
+    }
+  ],
+  "persona-casey": [
+    {
+      "serverId": "com.sonarsource/sonarqube-mcp-server",
+      "entitled": true,
+      "entitledTier": "standard",
+      "connected": true,
+      "connectedAt": "2026-05-15T11:00:00Z",
+      "requestSent": true,
+      "requestSentAt": "2026-05-12T09:00:00Z",
+      "mcpVerified": false,
+      "mcpCheckFailed": false
+    },
+    {
+      "serverId": "gov.defra.aice/mural-mcp",
+      "entitled": false,
+      "entitledTier": null,
+      "connected": true,
+      "connectedAt": "2026-04-01T09:00:00Z",
+      "requestSent": true,
+      "requestSentAt": "2026-03-28T10:00:00Z",
+      "mcpVerified": false,
+      "mcpCheckFailed": false
+    }
+  ]
+}

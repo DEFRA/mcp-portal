@@ -1,0 +1,52 @@
+{% extends "common/layout.njk" %}
+{% from "common/check-steps.njk" import defraCheckSteps %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageTitle = 'Access checks — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">{{ server.title }}</span>
+        <h1 class="govuk-heading-l">Check your access</h1>
+
+        {% if selfService %}
+          {{ govukInsetText({
+            html: "<strong>" + server.title + " is self-service.</strong> You manage your own account directly with " + server.portal.upstreamService + " — no access request to the AICE team is needed."
+          }) }}
+          <p class="govuk-body">Sign in to <a class="govuk-link" href="{{ server.websiteUrl }}" rel="noopener noreferrer">{{ server.portal.upstreamService }}</a> and generate a personal access token, then follow the instructions below.</p>
+          {{ govukButton({
+            text: "View client setup instructions",
+            href: "/servers/" + urlId + "/client-setup"
+          }) }}
+        {% elif allPassed %}
+          {{ govukPanel({
+            titleText: "All checks passed",
+            html: "You are set up to use this server. View <a class='govuk-link' href='/servers/" + urlId + "/client-setup'>setup instructions for your client</a>."
+          }) }}
+          <div class="govuk-!-margin-top-6">
+            {{ defraCheckSteps({ steps: steps }) }}
+          </div>
+        {% else %}
+          <p class="govuk-body">
+            Run each check to confirm your access is working end-to-end.
+            The portal stores the result of each check — you can come back at any time.
+          </p>
+          {{ defraCheckSteps({ steps: steps }) }}
+        {% endif %}
+
+        {{ govukButton({
+          text: "Back to " + server.title,
+          href: "/servers/" + urlId,
+          classes: "govuk-button--secondary govuk-!-margin-top-4"
+        }) }}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

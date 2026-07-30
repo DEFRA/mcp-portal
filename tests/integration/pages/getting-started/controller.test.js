@@ -40,7 +40,7 @@ describe('#gettingStartedController', () => {
         url: '/getting-started'
       })
 
-      expect(result).toEqual(expect.stringContaining('Using this registry with GitHub Copilot'))
+      expect(result).toEqual(expect.stringContaining('Using this portal with GitHub Copilot'))
       expect(result).toEqual(expect.stringContaining('mcp-allowlist-enforcement'))
     })
 
@@ -60,7 +60,7 @@ describe('#gettingStartedController', () => {
         url: '/getting-started'
       })
 
-      expect(result).toEqual(expect.stringContaining('Adding a server to the registry'))
+      expect(result).toEqual(expect.stringContaining('Adding a server to the portal'))
     })
 
     test('should render the Getting started nav link as active', async () => {

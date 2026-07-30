@@ -1,0 +1,40 @@
+@use '../variables/colours' as *;
+
+// Status banner shown on server detail pages
+
+.defra-status-banner {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-left: 5px solid govuk-colour('mid-grey');
+  background-color: govuk-colour('light-grey');
+
+  &--ready {
+    border-left-color: govuk-colour('green');
+    background-color: #eefdf4;
+  }
+
+  &--action-needed {
+    border-left-color: govuk-colour('red');
+    background-color: #fff5f5;
+  }
+
+  &--request-sent {
+    border-left-color: govuk-colour('blue');
+    background-color: #f0f7ff;
+  }
+
+  &--orphaned {
+    border-left-color: govuk-colour('orange');
+    background-color: #fff9f0;
+  }
+
+  &--not-checked {
+    border-left-color: govuk-colour('mid-grey');
+    background-color: govuk-colour('light-grey');
+  }
+
+  &__heading {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+}

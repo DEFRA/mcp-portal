@@ -1,0 +1,109 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set pageTitle = server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">MCP Server</span>
+        <h1 class="govuk-heading-l">{{ server.title }}</h1>
+
+        {# Status banner #}
+        <div class="defra-status-banner defra-status-banner--{{ userStatus }}" role="region" aria-label="Your access status">
+          {% if userStatus == 'ready' %}
+            <p class="defra-status-banner__heading govuk-body govuk-!-margin-bottom-0">
+              <strong class="govuk-tag govuk-tag--green govuk-!-margin-right-2">Access confirmed</strong>
+              Your access checks have passed. You are ready to use this server.
+            </p>
+          {% elif userStatus == 'action-needed' %}
+            <p class="defra-status-banner__heading govuk-body govuk-!-margin-bottom-0">
+              <strong class="govuk-tag govuk-tag--red govuk-!-margin-right-2">Attention needed</strong>
+              You have access but need to link your {{ server.portal.upstreamService }} account.
+            </p>
+          {% elif userStatus == 'self-service' %}
+            <p class="defra-status-banner__heading govuk-body govuk-!-margin-bottom-0">
+              <strong class="govuk-tag govuk-tag--turquoise govuk-!-margin-right-2">Self-managed</strong>
+              You manage your own {{ server.portal.upstreamService }} account — no access request needed.
+            </p>
+          {% elif userStatus == 'orphaned' %}
+            {% call govukWarningText({ iconFallbackText: "Warning" }) %}
+              Your access to this server has been removed, but your linked {{ server.portal.upstreamService }} account is still stored. Please contact the AICE team to resolve this.
+            {% endcall %}
+          {% else %}
+            <p class="defra-status-banner__heading govuk-body govuk-!-margin-bottom-0">
+              The portal has not yet verified your access to this server.
+              <a class="govuk-link" href="/servers/{{ urlId }}/setup">Run the access checks</a> to find out.
+            </p>
+          {% endif %}
+        </div>
+
+        <p class="govuk-body govuk-!-margin-top-4">{{ server.description }}</p>
+
+        {# Primary action + secondary links — always populated for every status #}
+        <div class="govuk-!-margin-top-4 govuk-!-margin-bottom-6">
+          {% if userStatus == 'ready' %}
+            {{ govukButton({ text: "View client setup instructions", href: "/servers/" + urlId + "/client-setup" }) }}
+            <ul class="govuk-list govuk-!-margin-top-2">
+              <li><a class="govuk-link" href="/servers/{{ urlId }}/setup">Manage access</a></li>
+              {% if server.portal and server.portal.authType == 'third-party' %}
+                <li><a class="govuk-link" href="/servers/{{ urlId }}/disconnect">Disconnect your {{ server.portal.upstreamService }} account</a></li>
+              {% endif %}
+            </ul>
+          {% elif userStatus == 'action-needed' %}
+            {{ govukButton({ text: "Link your " + server.portal.upstreamService + " account", href: "/servers/" + urlId + "/connect" }) }}
+            <p class="govuk-body govuk-!-margin-top-2"><a class="govuk-link" href="/servers/{{ urlId }}/setup">View setup steps</a></p>
+          {% elif userStatus == 'self-service' %}
+            {{ govukButton({ text: "View client setup instructions", href: "/servers/" + urlId + "/client-setup" }) }}
+            <p class="govuk-body govuk-!-margin-top-2"><a class="govuk-link" href="/servers/{{ urlId }}/setup">About this server</a></p>
+          {% elif userStatus == 'orphaned' %}
+            {{ govukButton({ text: "View setup", href: "/servers/" + urlId + "/setup", classes: "govuk-button--secondary" }) }}
+          {% else %}
+            {{ govukButton({ text: "Get started", href: "/servers/" + urlId + "/setup" }) }}
+            <p class="govuk-body govuk-!-margin-top-2"><a class="govuk-link" href="/servers/{{ urlId }}/request">Request access</a></p>
+          {% endif %}
+        </div>
+
+        {# Server details summary #}
+        {% set summaryRows = [
+          {
+            key: { text: "Service" },
+            value: { text: server.portal.upstreamService if server.portal else "—" }
+          },
+          {
+            key: { text: "Version" },
+            value: { text: server.version }
+          },
+          {
+            key: { text: "Channel" },
+            value: { html: '<strong class="govuk-tag ' + ("govuk-tag--blue" if server.channel == "stable" else "govuk-tag--yellow") + '">' + (server.channel | capitalize) + '</strong>' }
+          },
+          {
+            key: { text: "Access levels" },
+            value: { text: tierNames }
+          },
+          {
+            key: { text: "Your access level" },
+            value: { text: (state.entitledTier | capitalize) if state and state.entitledTier else "None" }
+          }
+        ] %}
+        {% if server.portal and server.portal.authType == "third-party" %}
+          {% set summaryRows = (summaryRows.push({
+            key: { text: "Linked account" },
+            value: { text: ("Linked on " + (state.connectedAt | truncate(10, true, ""))) if state and state.connected else "Not linked" }
+          }), summaryRows) %}
+        {% endif %}
+        {{ govukSummaryList({ rows: summaryRows }) }}
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageTitle = 'Sign in' %}
+{% set page = 'sign-in' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">Sign in</h1>
+
+        <p class="govuk-body">
+          This is a prototype. Select an account below to sign in and explore the portal.
+        </p>
+
+        {% if error %}
+          {{ govukErrorSummary({
+            titleText: "There is a problem",
+            errorList: [{ text: error }]
+          }) }}
+        {% endif %}
+
+        <form method="post" action="/sign-in" novalidate>
+          <div class="defra-persona-grid" role="list">
+            {% for persona in personas %}
+              <label class="defra-persona-card" role="listitem">
+                <input
+                  class="govuk-visually-hidden"
+                  type="radio"
+                  name="personaId"
+                  value="{{ persona.id }}"
+                />
+                <div class="defra-persona-card__inner">
+                  <span class="defra-persona-card__name govuk-heading-s govuk-!-margin-bottom-1">{{ persona.displayName }}</span>
+                  <span class="defra-persona-card__role govuk-tag {% if persona.role == 'admin' %}govuk-tag--purple{% else %}govuk-tag--blue{% endif %} govuk-!-margin-bottom-2">{{ persona.role | capitalize }}</span>
+                  <span class="defra-persona-card__desc govuk-body-s govuk-!-margin-bottom-0">{{ persona.description }}</span>
+                </div>
+              </label>
+            {% endfor %}
+          </div>
+
+          <button class="govuk-button govuk-!-margin-top-4" type="submit">
+            Sign in
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

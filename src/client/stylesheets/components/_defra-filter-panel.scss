@@ -1,0 +1,48 @@
+// MOJ-inspired filter panel for admin list screens
+
+.defra-filter-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 30px;
+  align-items: start;
+
+  @media (max-width: 48.0525em) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.defra-filter-panel {
+  border: 1px solid govuk-colour('mid-grey');
+  padding: 16px;
+
+  &__heading {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  &__group {
+    margin-bottom: 16px;
+    border-bottom: 1px solid govuk-colour('light-grey');
+    padding-bottom: 16px;
+
+    &:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  &__group-label {
+    font-weight: bold;
+    font-size: 0.875rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+
+.defra-results-count {
+  color: govuk-colour('secondary-text-colour');
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}

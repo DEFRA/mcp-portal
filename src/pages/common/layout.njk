@@ -29,6 +29,21 @@
         <li class="defra-service-navigation__item">
           <a class="defra-service-navigation__link" href="/getting-started" {% if page == 'getting-started' %}aria-current="page"{% endif %}>Getting started</a>
         </li>
+        {% if currentUser %}
+          {% if currentUser.role == 'admin' %}
+            <li class="defra-service-navigation__item">
+              <a class="defra-service-navigation__link" href="/admin/audit" {% if page == 'admin' %}aria-current="page"{% endif %}>Admin</a>
+            </li>
+          {% endif %}
+          <li class="defra-service-navigation__item defra-service-navigation__item--right">
+            <span class="defra-service-navigation__user">{{ currentUser.displayName }}</span>
+            <a class="defra-service-navigation__link govuk-!-margin-left-3" href="/sign-out">Sign out</a>
+          </li>
+        {% else %}
+          <li class="defra-service-navigation__item defra-service-navigation__item--right">
+            <a class="defra-service-navigation__link" href="/sign-in" {% if page == 'sign-in' %}aria-current="page"{% endif %}>Sign in</a>
+          </li>
+        {% endif %}
       </ul>
     </div>
   </nav>

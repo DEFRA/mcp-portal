@@ -30,14 +30,27 @@
     "channel": "stable",
     "status": "active",
     "publishedAt": "2025-04-28T00:00:00Z",
-    "updatedAt": "2025-04-28T00:00:00Z"
+    "updatedAt": "2025-04-28T00:00:00Z",
+    "portal": {
+      "authType": "self-service",
+      "upstreamService": "SonarCloud",
+      "accessMailbox": "aice@defra.gov.uk",
+      "tiers": [
+        {
+          "id": "standard",
+          "name": "Standard",
+          "description": "Read access to code quality metrics and analysis results",
+          "entraGroup": "AICE-MCP-SonarQube-Standard"
+        }
+      ]
+    }
   },
   {
     "id": "gov.defra.aice/mural-mcp",
     "title": "Mural MCP Server",
-    "description": "PoC MCP server to serve Mural boards in a LLM friendly format",
+    "description": "MCP server to serve Mural boards in an LLM-friendly format, allowing AI assistants to read and summarise Mural content.",
     "version": "latest",
-    "websiteUrl": "http://localhost:8085",
+    "websiteUrl": "https://www.mural.co",
     "transports": [
       {
         "type": "streamable-http",
@@ -47,10 +60,73 @@
         }
       }
     ],
-    "hidden": true,
+    "hidden": false,
     "channel": "canary",
     "status": "active",
     "publishedAt": "2026-05-21T00:00:00Z",
-    "updatedAt": "2026-05-21T00:00:00Z"
+    "updatedAt": "2026-07-28T00:00:00Z",
+    "portal": {
+      "authType": "third-party",
+      "upstreamService": "Mural",
+      "accessMailbox": "aice@defra.gov.uk",
+      "oauthProvider": "Mural",
+      "oauthConsentUrl": "/servers/gov.defra.aice~mural-mcp/connect/callback?simulated=true",
+      "tiers": [
+        {
+          "id": "standard",
+          "name": "Standard",
+          "description": "Read access to Mural boards you are a member of",
+          "entraGroup": "AICE-MCP-Mural-Standard"
+        },
+        {
+          "id": "sensitive",
+          "name": "Sensitive",
+          "description": "Read access to all Mural boards, including those containing sensitive content",
+          "entraGroup": "AICE-MCP-Mural-Sensitive"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gov.defra.aice/jira-mcp",
+    "title": "Jira MCP Server",
+    "description": "MCP server providing AI assistants with access to Jira projects, issues, and boards — allowing you to query, summarise, and act on your team's work items.",
+    "version": "latest",
+    "websiteUrl": "https://www.atlassian.com/software/jira",
+    "transports": [
+      {
+        "type": "streamable-http",
+        "url": "http://localhost:8086/mcp",
+        "headers": {
+          "Authorization": "Bearer <YourMCPServerToken>"
+        }
+      }
+    ],
+    "hidden": false,
+    "channel": "canary",
+    "status": "active",
+    "publishedAt": "2026-07-30T00:00:00Z",
+    "updatedAt": "2026-07-30T00:00:00Z",
+    "portal": {
+      "authType": "third-party",
+      "upstreamService": "Jira",
+      "accessMailbox": "aice@defra.gov.uk",
+      "oauthProvider": "Jira",
+      "oauthConsentUrl": "/servers/gov.defra.aice~jira-mcp/connect/callback?simulated=true",
+      "tiers": [
+        {
+          "id": "standard",
+          "name": "Standard",
+          "description": "Read access to approved Jira projects",
+          "entraGroup": "AICE-MCP-Jira-Standard"
+        },
+        {
+          "id": "sensitive",
+          "name": "Sensitive",
+          "description": "Read access to an approved subset of Jira projects permitted for use with tools such as CoPilot",
+          "entraGroup": "AICE-MCP-Jira-Sensitive"
+        }
+      ]
+    }
   }
 ]

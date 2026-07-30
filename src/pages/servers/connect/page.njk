@@ -1,0 +1,43 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% set pageTitle = 'Link your account — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">{{ server.title }}</span>
+        <h1 class="govuk-heading-l">Link your {{ server.portal.upstreamService }} account</h1>
+
+        <p class="govuk-body">
+          To use this server, you need to give it permission to access your
+          {{ server.portal.upstreamService }} account on your behalf.
+        </p>
+
+        {{ govukInsetText({
+          html: "<strong>What this does:</strong> You will be taken to " + server.portal.upstreamService + " to sign in and grant access. You will then be returned to this page. We store a token that allows the MCP server to act on your behalf within the permissions you grant."
+        }) }}
+
+        {% call govukWarningText({ iconFallbackText: "Warning" }) %}
+          You are about to leave this service. You will be taken to {{ server.portal.upstreamService }}.
+        {% endcall %}
+
+        {{ govukButton({
+          text: "Continue to " + server.portal.upstreamService,
+          href: server.portal.oauthConsentUrl,
+          isStartButton: false
+        }) }}
+
+        <p class="govuk-body govuk-!-margin-top-2">
+          <a class="govuk-link" href="/servers/{{ urlId }}/setup">Cancel and return to access checks</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

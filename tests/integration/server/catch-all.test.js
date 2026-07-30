@@ -21,7 +21,7 @@ describe('#catchAll integration', () => {
     })
 
     expect(result).toEqual(
-      expect.stringContaining('Page not found | DDTS Digital Delivery MCP Registry')
+      expect.stringContaining('Page not found | Digital Delivery MCP Portal')
     )
     expect(statusCode).toBe(statusCodes.HTTP_STATUS_NOT_FOUND)
   })

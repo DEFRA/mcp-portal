@@ -25,6 +25,19 @@
   position: relative;
 }
 
+.defra-service-navigation__item--right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.defra-service-navigation__user {
+  display: inline-block;
+  padding: 12px 8px 12px 16px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+}
+
 .defra-service-navigation__link {
   display: block;
   padding: 12px 16px;

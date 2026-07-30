@@ -1,0 +1,34 @@
+{% macro defraCheckSteps(params) %}
+  {%- set steps = params.steps if params.steps else [] %}
+  <ol class="defra-check-steps" aria-label="Access checks">
+    {% for step in steps %}
+      {%- set status = step.status if step.status else 'not-checked' %}
+      <li class="defra-check-steps__item">
+        <div class="defra-check-steps__indicator" aria-hidden="true">
+          <div class="defra-check-steps__circle defra-check-steps__circle--{{ status }}">{{ step.number }}</div>
+          <div class="defra-check-steps__line"></div>
+        </div>
+        <div class="defra-check-steps__content">
+          <p class="defra-check-steps__title">
+            {%- if step.href %}
+              <a class="defra-check-steps__link" href="{{ step.href }}">{{ step.title }}</a>
+            {%- else %}
+              <span class="govuk-body govuk-!-font-weight-bold govuk-!-margin-0">{{ step.title }}</span>
+            {%- endif %}
+          </p>
+          <p class="defra-check-steps__status">
+            {%- if status == 'confirmed' or status == 'working' or status == 'linked' %}
+              <strong class="govuk-tag govuk-tag--green">{{ step.statusText }}</strong>
+            {%- elif status == 'not-required' %}
+              <strong class="govuk-tag govuk-tag--blue">{{ step.statusText }}</strong>
+            {%- elif status == 'issue' %}
+              <strong class="govuk-tag govuk-tag--red">{{ step.statusText }}</strong>
+            {%- else %}
+              <strong class="govuk-tag govuk-tag--grey">{{ step.statusText }}</strong>
+            {%- endif %}
+          </p>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+{% endmacro %}

@@ -1,0 +1,54 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set pageTitle = 'Check your access — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">{{ server.title }}</span>
+        <h1 class="govuk-heading-l">Check your access</h1>
+
+        {% if result == 'success' %}
+          {{ govukPanel({
+            titleText: "Access confirmed",
+            html: "Your access to " + server.title + " has been granted."
+          }) }}
+          <p class="govuk-body govuk-!-margin-top-4">
+            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Continue to the next step</a>
+          </p>
+
+        {% elif result == 'already' %}
+          {{ govukNotificationBanner({
+            type: "success",
+            html: "<p class='govuk-body'>You already have access to " + server.title + ".</p>"
+          }) }}
+          <p class="govuk-body">
+            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+          </p>
+
+        {% else %}
+          <p class="govuk-body">
+            Send an access request to the AICE team first, then come back here to confirm your access has been granted.
+            Access usually takes 1–2 working days — if it has been longer, contact the team via <a class="govuk-link" href="{{ aceSlackChannel }}">#ask-ace</a>.
+          </p>
+
+          <form method="post" action="/servers/{{ urlId }}/verify">
+            {{ govukButton({ text: "Check my access" }) }}
+          </form>
+
+          <p class="govuk-body">
+            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+          </p>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set pageTitle = 'Request access — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">{{ server.title }}</span>
+        <h1 class="govuk-heading-l">Request access</h1>
+
+        <p class="govuk-body">
+          Access to {{ server.title }} is managed by the AICE team. Send them an email using the button below,
+          then come back to <a class="govuk-link" href="/servers/{{ urlId }}/verify">check your access</a> once you have heard back.
+        </p>
+
+        {% if tier %}
+          {{ govukInsetText({
+            html: "<strong>Access level:</strong> " + tier.name + "<br><span class='govuk-body-s'>" + tier.description + "</span>"
+          }) }}
+        {% endif %}
+
+        {{ govukDetails({
+          summaryText: "What happens when I send this request?",
+          html: "<p class='govuk-body'>Your email client will open with a pre-filled request to the AICE team (" + (server.portal.accessMailbox if server.portal else "aice@defra.gov.uk") + "). Review the message, add your justification, and send it.</p><p class='govuk-body'>The team will grant access within 1–2 working days. You can come back to <a class='govuk-link' href='/servers/" + urlId + "/verify'>check your access</a> at any time.</p>"
+        }) }}
+
+        <a
+          class="govuk-button"
+          href="{{ mailtoUrl }}"
+          aria-label="Send access request email (opens your email application)"
+        >Send access request email</a>
+
+        <p class="govuk-body govuk-!-margin-top-4">
+          <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

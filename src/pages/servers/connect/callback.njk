@@ -1,0 +1,52 @@
+{% extends "common/layout.njk" %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set pageTitle = 'Account linked — ' + server.title %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        {% if success %}
+          {{ govukPanel({
+            titleText: "Account linked",
+            html: "Your " + server.portal.upstreamService + " account has been linked to " + server.title + "."
+          }) }}
+
+          <p class="govuk-body govuk-!-margin-top-4">
+            You can now use this server with your AI assistant.
+          </p>
+
+          {{ govukButton({
+            text: "Continue to setup",
+            href: "/servers/" + urlId + "/setup"
+          }) }}
+
+        {% else %}
+          {{ govukErrorSummary({
+            titleText: "There was a problem linking your account",
+            errorList: [
+              {
+                text: "The connection to " + server.portal.upstreamService + " failed or was cancelled. Please try again."
+              }
+            ]
+          }) }}
+
+          {{ govukButton({
+            text: "Try again",
+            href: "/servers/" + urlId + "/connect"
+          }) }}
+
+          <p class="govuk-body">
+            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to setup steps</a>
+          </p>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
