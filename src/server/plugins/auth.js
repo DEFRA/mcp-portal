@@ -7,8 +7,8 @@ const authPlugin = {
       server.ext('onPreHandler', (request, h) => {
         const { path } = request
 
-        // API routes and static assets are always public
-        if (path.startsWith('/registry/') || path.startsWith('/public/') || path === '/health') {
+        // API routes, static assets, and browser meta files are always public
+        if (path.startsWith('/registry/') || path.startsWith('/public/') || path === '/health' || path === '/favicon.ico') {
           return h.continue
         }
 

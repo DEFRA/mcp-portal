@@ -23,49 +23,40 @@ describe('#registryController', () => {
     await server.stop({ timeout: 0 })
   })
 
-  describe('GET / (no filter)', () => {
+  describe('GET /servers (no filter)', () => {
     test('should provide expected response', async () => {
       const { result, statusCode } = await server.inject({
         method: 'GET',
-        url: '/'
+        url: '/servers'
       })
 
-      expect(result).toEqual(expect.stringContaining('Home |'))
+      expect(result).toEqual(expect.stringContaining('Servers |'))
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
     })
 
-    test('should render the Digital Delivery MCP Portal heading', async () => {
+    test('should render the MCP Servers heading', async () => {
       const { result } = await server.inject({
         method: 'GET',
-        url: '/'
+        url: '/servers'
       })
 
-      expect(result).toEqual(expect.stringContaining('Digital Delivery MCP Portal'))
+      expect(result).toEqual(expect.stringContaining('MCP Servers'))
     })
 
     test('should render both server cards by default', async () => {
       const { result } = await server.inject({
         method: 'GET',
-        url: '/'
+        url: '/servers'
       })
 
       expect(result).toEqual(expect.stringContaining('Test Stdio Server'))
       expect(result).toEqual(expect.stringContaining('Test HTTP Server'))
     })
 
-    test('should render the About this portal section', async () => {
-      const { result } = await server.inject({
-        method: 'GET',
-        url: '/'
-      })
-
-      expect(result).toEqual(expect.stringContaining('About this portal'))
-    })
-
     test('should render channel filter controls', async () => {
       const { result } = await server.inject({
         method: 'GET',
-        url: '/'
+        url: '/servers'
       })
 
       expect(result).toEqual(expect.stringContaining('?channel=stable'))
@@ -73,11 +64,11 @@ describe('#registryController', () => {
     })
   })
 
-  describe('GET /?channel=stable', () => {
+  describe('GET /servers?channel=stable', () => {
     test('should render only stable-tagged server cards', async () => {
       const { result, statusCode } = await server.inject({
         method: 'GET',
-        url: '/?channel=stable'
+        url: '/servers?channel=stable'
       })
 
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
@@ -86,11 +77,11 @@ describe('#registryController', () => {
     })
   })
 
-  describe('GET /?channel=canary', () => {
+  describe('GET /servers?channel=canary', () => {
     test('should render only canary-tagged server cards', async () => {
       const { result, statusCode } = await server.inject({
         method: 'GET',
-        url: '/?channel=canary'
+        url: '/servers?channel=canary'
       })
 
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
@@ -99,11 +90,11 @@ describe('#registryController', () => {
     })
   })
 
-  describe('GET /?channel=all', () => {
+  describe('GET /servers?channel=all', () => {
     test('should render all server cards', async () => {
       const { result, statusCode } = await server.inject({
         method: 'GET',
-        url: '/?channel=all'
+        url: '/servers?channel=all'
       })
 
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
@@ -113,10 +104,10 @@ describe('#registryController', () => {
   })
 
   describe('hidden flag', () => {
-    test('should not render servers with hidden: true on the homepage', async () => {
+    test('should not render servers with hidden: true on the servers page', async () => {
       const { result, statusCode } = await server.inject({
         method: 'GET',
-        url: '/'
+        url: '/servers'
       })
 
       expect(statusCode).toBe(statusCodes.HTTP_STATUS_OK)
@@ -126,7 +117,7 @@ describe('#registryController', () => {
     test('should not render hidden servers when filtering by stable channel', async () => {
       const { result } = await server.inject({
         method: 'GET',
-        url: '/?channel=stable'
+        url: '/servers?channel=stable'
       })
 
       expect(result).not.toEqual(expect.stringContaining('Test Hidden Server'))
@@ -135,7 +126,7 @@ describe('#registryController', () => {
     test('should not render hidden servers when filtering by all channels', async () => {
       const { result } = await server.inject({
         method: 'GET',
-        url: '/?channel=all'
+        url: '/servers?channel=all'
       })
 
       expect(result).not.toEqual(expect.stringContaining('Test Hidden Server'))

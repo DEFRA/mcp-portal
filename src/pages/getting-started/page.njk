@@ -1,0 +1,75 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'Getting started' %}
+{% set page = 'getting-started' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">Getting started</h1>
+
+        <p class="govuk-body-l">
+          How to connect your AI coding tools to approved MCP servers using this portal.
+        </p>
+
+        <h2 class="govuk-heading-m">Using this portal with GitHub Copilot</h2>
+
+        <p class="govuk-body">
+          GitHub Copilot supports MCP server allowlist enforcement at the organisation level via
+          <a class="govuk-link" href="https://docs.github.com/en/copilot/reference/mcp-allowlist-enforcement" target="_blank" rel="noreferrer noopener">mcp-allowlist-enforcement</a>.
+          An organisation administrator sets a registry URL in their Copilot policy settings.
+          When the policy is set to <strong>Registry only</strong>, Copilot checks each configured
+          MCP server against the portal's approved list and flags any server whose ID is not listed.
+        </p>
+
+        <h2 class="govuk-heading-m">Registry endpoint URLs</h2>
+
+        <p class="govuk-body">
+          The portal exposes two registry channels. Point your GitHub organisation's Copilot
+          policy at the appropriate endpoint:
+        </p>
+
+        <dl class="defra-channel-key">
+          <div class="defra-channel-key__row">
+            <dt class="defra-channel-key__term">
+              <strong class="govuk-tag govuk-tag--blue">Stable</strong>
+            </dt>
+            <dd class="defra-channel-key__desc">
+              <code>/registry/stable/v0.1/servers</code> — fully approved servers,
+              safe for use across all DDTS Digital Delivery teams.
+            </dd>
+          </div>
+          <div class="defra-channel-key__row">
+            <dt class="defra-channel-key__term">
+              <strong class="govuk-tag govuk-tag--yellow">Canary</strong>
+            </dt>
+            <dd class="defra-channel-key__desc">
+              <code>/registry/canary/v0.1/servers</code> — includes all stable servers,
+              plus servers currently under evaluation.
+              Available only to designated pilot teams.
+            </dd>
+          </div>
+        </dl>
+
+        <h2 class="govuk-heading-m">Adding a server to the portal</h2>
+
+        <p class="govuk-body">
+          To request that a new MCP server is added to the portal, follow the
+          <a class="govuk-link" href="/guidance/building-servers">building an MCP server</a>
+          guidance and submit your server for evaluation by the AICE team.
+        </p>
+
+        <p class="govuk-body">
+          See the <a class="govuk-link" href="/guidance">Guidance</a> section for full
+          details on how the portal works, assessment criteria, and how to build an
+          integration that meets our standards.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}
