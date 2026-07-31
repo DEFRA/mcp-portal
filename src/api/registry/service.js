@@ -47,6 +47,7 @@ const serverSchema = Joi.object({
     accessMailbox: Joi.string().email({ tlds: { allow: false } }).required(),
     oauthProvider: Joi.string().optional(),
     oauthConsentUrl: Joi.string().optional(),
+    consentPermissions: Joi.array().items(Joi.string()).optional(),
     tiers: Joi.array().items(
       Joi.object({
         id: Joi.string().required(),

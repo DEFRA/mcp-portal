@@ -21,7 +21,7 @@
             html: server.title + " is reachable and responding correctly."
           }) }}
           <p class="govuk-body govuk-!-margin-top-4">
-            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Return to access checks</a>
+            <a class="govuk-link" href="/servers/{{ urlId }}">Return to access checks</a>
           </p>
           <p class="govuk-body">
             <a class="govuk-link" href="/servers/{{ urlId }}/client-setup">View client setup instructions</a>
@@ -41,7 +41,7 @@
             {{ govukButton({ text: "Try again", classes: "govuk-button--secondary" }) }}
           </form>
           <p class="govuk-body govuk-!-margin-top-2">
-            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+            <a class="govuk-link" href="/servers/{{ urlId }}">Back to access checks</a>
           </p>
 
         {% else %}
@@ -52,7 +52,7 @@
             {{ govukButton({ text: "Run connection check" }) }}
           </form>
           <p class="govuk-body govuk-!-margin-top-2">
-            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+            <a class="govuk-link" href="/servers/{{ urlId }}">Back to access checks</a>
           </p>
         {% endif %}
 

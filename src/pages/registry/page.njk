@@ -1,15 +1,14 @@
 {% extends "common/layout.njk" %}
 
-{% set pageTitle = 'Home' %}
-{% set page = 'home' %}
+{% set pageTitle = 'Servers' %}
+{% set page = 'servers' %}
 
 {% block content %}
   <div class="defra-hero">
     <div class="govuk-width-container">
-      <h1 class="govuk-heading-xl">Digital Delivery MCP Portal</h1>
+      <h1 class="govuk-heading-xl">MCP Servers</h1>
       <p class="govuk-body-l">
-        Manage and verify your access to approved Model Context Protocol (MCP) servers
-        for use with GitHub Copilot and other AI coding assistants.
+        Find and connect to approved MCP servers for your AI coding tools.
       </p>
     </div>
   </div>
@@ -17,27 +16,6 @@
   <div class="govuk-width-container">
 
     <div class="govuk-grid-row govuk-!-margin-top-6">
-      <div class="govuk-grid-column-two-thirds">
-
-        <h2 class="govuk-heading-m">About this portal</h2>
-
-        <p class="govuk-body">
-          This portal manages access to approved Model Context Protocol (MCP) servers for
-          DDTS Digital Delivery teams. Servers are reviewed and approved by the AI Capabilities
-          and Enablement (AICE) team. Sign in to request access, verify your entitlements,
-          and check your MCP connections are working end-to-end.
-        </p>
-
-        <p class="govuk-body">
-          The portal's registry API is compliant with the v0.1 MCP registry specification,
-          meaning approved servers are discoverable by compatible MCP clients and AI assistants.
-          <a class="govuk-link" href="/getting-started">Find out how to configure GitHub Copilot and request new servers.</a>
-        </p>
-
-      </div>
-    </div>
-
-    <div class="govuk-grid-row govuk-!-margin-top-4">
       <div class="govuk-grid-column-two-thirds">
 
         {# Channel filter controls #}
@@ -52,7 +30,7 @@
             <li>
               <a
                 class="defra-filter-chips__item"
-                href="/?channel={{ item.value }}"
+                href="/servers?channel={{ item.value }}"
                 {% if activeChannel == item.value %}aria-current="true"{% endif %}
               >{{ item.label }}</a>
             </li>
@@ -106,16 +84,7 @@
                 </div>
 
                 <h2 class="govuk-heading-m defra-tile__title">
-                  {% if currentUser %}
-                    <a class="defra-tile__link" href="/servers/{{ server.id | replace('/', '~') }}">{{ server.title }}</a>
-                  {% else %}
-                    <a
-                      class="defra-tile__link"
-                      href="{{ server.websiteUrl }}"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >{{ server.title }}</a>
-                  {% endif %}
+                  <a class="defra-tile__link" href="/servers/{{ server.id | replace('/', '~') }}">{{ server.title }}</a>
                 </h2>
 
                 {% if server.description %}

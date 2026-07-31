@@ -1,0 +1,181 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'API reference' %}
+{% set page = 'api-reference' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">API reference</h1>
+
+        <p class="govuk-body-l">
+          The registry API provides machine-readable access to approved MCP servers.
+          It conforms to the MCP Registry v0.1 specification and is used by GitHub Copilot
+          for automated server allowlist enforcement.
+        </p>
+
+        <div class="govuk-inset-text">
+          If you are a developer looking to connect to an MCP server,
+          go to <a class="govuk-link" href="/">Servers</a> instead.
+          This page documents the API that AI assistants and organisation tools consume.
+        </div>
+
+        <h2 class="govuk-heading-m">Base URL</h2>
+
+        <p class="govuk-body">
+          All endpoints are served from the portal's host. The base path includes a channel
+          parameter that controls which servers are returned:
+        </p>
+
+        <pre class="app-code-block"><code>/registry/{channel}/v0.1/</code></pre>
+
+        <p class="govuk-body">
+          The <code>{channel}</code> parameter accepts:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li><code>stable</code> — returns only fully approved servers</li>
+          <li><code>canary</code> — returns all stable servers plus those under evaluation</li>
+        </ul>
+
+        <p class="govuk-body">
+          Omitting the channel defaults to <code>stable</code>.
+        </p>
+
+        <h2 class="govuk-heading-m">Endpoints</h2>
+
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Method</th>
+              <th scope="col" class="govuk-table__header">Path</th>
+              <th scope="col" class="govuk-table__header">Description</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><code>GET</code></td>
+              <td class="govuk-table__cell"><code>/registry/{channel}/v0.1/servers</code></td>
+              <td class="govuk-table__cell">List all servers in the specified channel</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><code>GET</code></td>
+              <td class="govuk-table__cell"><code>/registry/{channel}/v0.1/servers/{name}/versions/latest</code></td>
+              <td class="govuk-table__cell">Get the latest version of a specific server</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><code>GET</code></td>
+              <td class="govuk-table__cell"><code>/registry/{channel}/v0.1/servers/{name}/versions/{version}</code></td>
+              <td class="govuk-table__cell">Get a specific version of a server</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="govuk-heading-s">Default routes (no channel parameter)</h3>
+
+        <p class="govuk-body">
+          The same endpoints are available without the <code>{channel}</code> segment.
+          These default to the <code>stable</code> channel:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li><code>GET /registry/v0.1/servers</code></li>
+          <li><code>GET /registry/v0.1/servers/{name}/versions/latest</code></li>
+          <li><code>GET /registry/v0.1/servers/{name}/versions/{version}</code></li>
+        </ul>
+
+        <h2 class="govuk-heading-m">Authentication</h2>
+
+        <p class="govuk-body">
+          The registry API requires no authentication. All endpoints are publicly accessible.
+        </p>
+
+        <h2 class="govuk-heading-m">CORS</h2>
+
+        <p class="govuk-body">
+          All registry endpoints support cross-origin requests. <code>OPTIONS</code> preflight
+          requests are handled for all paths. All origins are permitted.
+        </p>
+
+        <h2 class="govuk-heading-m">Response format</h2>
+
+        <p class="govuk-body">
+          Responses conform to the
+          <a class="govuk-link" href="https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json" target="_blank" rel="noreferrer noopener">MCP Registry v0.1 server schema</a>.
+        </p>
+
+        <p class="govuk-body">
+          Each server entry includes:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li><code>$schema</code> — reference to the schema version</li>
+          <li><code>packages</code> — stdio transport configuration (Docker image, environment variables)</li>
+          <li><code>remotes</code> — HTTP transport configuration (URL, headers)</li>
+          <li><code>_meta</code> — status information (active/inactive, channel)</li>
+        </ul>
+
+        <h2 class="govuk-heading-m">Example</h2>
+
+        <h3 class="govuk-heading-s">Request</h3>
+
+        <pre class="app-code-block"><code>curl https://your-portal-host/registry/stable/v0.1/servers</code></pre>
+
+        <h3 class="govuk-heading-s">Response</h3>
+
+        <pre class="app-code-block"><code>{
+  "servers": [
+    {
+      "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "name": "com.sonarsource/sonarqube-mcp-server",
+      "version": "1.0.0",
+      "remotes": [
+        {
+          "transportType": "streamable-http",
+          "url": "https://sonarcloud.io/api/v2/mcp"
+        }
+      ],
+      "packages": [
+        {
+          "registryName": "docker",
+          "name": "mcp/sonarqube",
+          "version": "latest"
+        }
+      ],
+      "_meta": {
+        "status": "active",
+        "channel": "stable"
+      }
+    }
+  ]
+}</code></pre>
+
+        <h2 class="govuk-heading-m">GitHub Copilot configuration</h2>
+
+        <p class="govuk-body">
+          To configure GitHub Copilot's MCP allowlist enforcement, set the registry URL
+          in your organisation's Copilot policy settings:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            Production: <code>https://your-portal-host/registry/stable/v0.1/servers</code>
+          </li>
+          <li>
+            Testing/evaluation: <code>https://your-portal-host/registry/canary/v0.1/servers</code>
+          </li>
+        </ul>
+
+        <p class="govuk-body">
+          See <a class="govuk-link" href="/guidance/how-it-works">how the portal works</a>
+          for more detail on how channels map to GitHub organisations.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

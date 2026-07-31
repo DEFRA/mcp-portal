@@ -18,6 +18,10 @@ async function resolveServerContext (request) {
     return { serverId, server: null, user, state: null, userStatus: null, checks: null }
   }
 
+  if (!user) {
+    return { serverId, server, user: null, state: null, userStatus: null, checks: null }
+  }
+
   const state = await getUserServerState(user.id, serverId)
   const userStatus = _deriveUserStatus(state, server)
   const checks = _deriveChecks(state, server)

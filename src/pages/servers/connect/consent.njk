@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authorise access — {{ server.portal.upstreamService }}</title>
+  <link href="{{ getAssetPath('src/client/stylesheets/application.scss') }}" rel="stylesheet">
+</head>
+<body class="govuk-template__body">
+
+  <div class="consent-page">
+    <div class="consent-card">
+
+      <div class="consent-card__provider-logo">
+        <div class="consent-card__provider-icon consent-card__provider-icon--{{ server.portal.oauthProvider | lower }}" aria-hidden="true">
+          {{ server.portal.upstreamService | truncate(1, true, '') }}
+        </div>
+        <p class="consent-card__provider-name">{{ server.portal.upstreamService }}</p>
+      </div>
+
+      <hr class="consent-card__divider">
+
+      <div class="consent-card__requesting-app">
+        <div class="consent-card__app-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12V11c0 4.52-3.13 8.74-7 9.93-3.87-1.19-7-5.41-7-9.93V6.3l7-3.12z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="govuk-body-s govuk-!-margin-bottom-0">
+            <strong>Defra AI Access Portal</strong> is requesting permission to access your
+            <strong>{{ server.portal.upstreamService }}</strong> account on your behalf.
+          </p>
+        </div>
+      </div>
+
+      <hr class="consent-card__divider">
+
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-2">This will allow the portal to:</h2>
+      <ul class="consent-card__permissions">
+        {% for permission in server.portal.consentPermissions %}
+          <li>{{ permission }}</li>
+        {% endfor %}
+      </ul>
+
+      <p class="govuk-body-s govuk-!-margin-bottom-0 govuk-!-colour-secondary">
+        This is a read-only integration. It cannot create, edit, or delete content on your behalf.
+      </p>
+
+      <div class="consent-card__actions">
+        <a
+          href="/servers/{{ urlId }}/connect/callback?simulated=true"
+          role="button"
+          draggable="false"
+          class="govuk-button govuk-!-margin-bottom-0"
+          data-module="govuk-button"
+        >
+          Allow access
+        </a>
+        <a
+          href="/servers/{{ urlId }}/connect/callback?error=access_denied"
+          class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0"
+        >
+          Deny
+        </a>
+      </div>
+
+      <div class="consent-card__footer">
+        <a href="#">Privacy policy</a> · <a href="#">Terms of use</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="{{ getAssetPath('src/client/javascripts/application.js') }}"></script>
+</body>
+</html>

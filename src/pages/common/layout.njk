@@ -27,7 +27,13 @@
           <a class="defra-service-navigation__link" href="/" {% if page == 'home' %}aria-current="page"{% endif %}>Home</a>
         </li>
         <li class="defra-service-navigation__item">
-          <a class="defra-service-navigation__link" href="/getting-started" {% if page == 'getting-started' %}aria-current="page"{% endif %}>Getting started</a>
+          <a class="defra-service-navigation__link" href="/servers" {% if page == 'servers' %}aria-current="page"{% endif %}>Servers</a>
+        </li>
+        <li class="defra-service-navigation__item">
+          <a class="defra-service-navigation__link" href="/guidance" {% if page == 'guidance' %}aria-current="page"{% endif %}>Guidance</a>
+        </li>
+        <li class="defra-service-navigation__item">
+          <a class="defra-service-navigation__link" href="/api-reference" {% if page == 'api-reference' %}aria-current="page"{% endif %}>API reference</a>
         </li>
         {% if currentUser %}
           {% if currentUser.role == 'admin' %}
@@ -72,6 +78,9 @@
           Questions? Contact the AICE team on Slack <a class="defra-footer__link" href="{{ aceSlackChannel }}">#ask-ace</a>
         </p>
       {% endif %}
+      <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        <a class="defra-footer__link" href="/clear-session-data">Clear session data</a>
+      </p>
     </div>
   </footer>
 {% endblock %}

@@ -21,7 +21,7 @@
             html: "Your access to " + server.title + " has been granted."
           }) }}
           <p class="govuk-body govuk-!-margin-top-4">
-            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Continue to the next step</a>
+            <a class="govuk-link" href="/servers/{{ urlId }}">Continue to the next step</a>
           </p>
 
         {% elif result == 'already' %}
@@ -30,7 +30,7 @@
             html: "<p class='govuk-body'>You already have access to " + server.title + ".</p>"
           }) }}
           <p class="govuk-body">
-            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+            <a class="govuk-link" href="/servers/{{ urlId }}">Back to access checks</a>
           </p>
 
         {% else %}
@@ -44,7 +44,7 @@
           </form>
 
           <p class="govuk-body">
-            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to access checks</a>
+            <a class="govuk-link" href="/servers/{{ urlId }}">Back to access checks</a>
           </p>
         {% endif %}
 

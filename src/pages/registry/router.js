@@ -5,7 +5,7 @@ import * as registryController from './controller.js'
 const routes = [
   {
     method: 'GET',
-    path: '/',
+    path: '/servers',
     handler: registryController.getRegistry,
     options: {
       validate: {

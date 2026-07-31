@@ -1,0 +1,63 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'Guidance' %}
+{% set page = 'guidance' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">Guidance</h1>
+
+        <p class="govuk-body-l">
+          How the MCP Portal works, what we look for when assessing servers,
+          and how to build an integration that meets our standards.
+        </p>
+
+      </div>
+    </div>
+
+    <div class="govuk-grid-row govuk-!-margin-top-4">
+      <div class="govuk-grid-column-full">
+
+        <div class="defra-tile-grid" role="list">
+
+          <div class="defra-tile" role="listitem">
+            <h2 class="govuk-heading-m defra-tile__title">
+              <a class="defra-tile__link" href="/guidance/how-it-works">How the portal works</a>
+            </h2>
+            <p class="govuk-body defra-tile__body">
+              What this portal does, how channels work, and how GitHub Copilot
+              uses the registry to enforce server allowlists.
+            </p>
+          </div>
+
+          <div class="defra-tile" role="listitem">
+            <h2 class="govuk-heading-m defra-tile__title">
+              <a class="defra-tile__link" href="/guidance/assessment">Assessment criteria</a>
+            </h2>
+            <p class="govuk-body defra-tile__body">
+              What the AICE team evaluates before approving a server — security,
+              licensing, supportability, and the canary-to-stable pipeline.
+            </p>
+          </div>
+
+          <div class="defra-tile" role="listitem">
+            <h2 class="govuk-heading-m defra-tile__title">
+              <a class="defra-tile__link" href="/guidance/building-servers">Building an MCP server</a>
+            </h2>
+            <p class="govuk-body defra-tile__body">
+              Standards your MCP server must meet to be listed — transport support,
+              authentication patterns, sensitivity tiers, and how to submit for evaluation.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

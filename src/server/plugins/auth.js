@@ -12,22 +12,31 @@ const authPlugin = {
           return h.continue
         }
 
-        const user = getCurrentUser(request)
-
-        // Admin routes require admin role
-        if (path.startsWith('/admin')) {
-          if (!user || user.role !== 'admin') {
-            return h.redirect('/sign-in').takeover()
-          }
+        // Sign-in/out and session-clear routes are always public
+        if (path.startsWith('/sign-in') || path.startsWith('/sign-out') || path === '/clear-session-data') {
           return h.continue
         }
 
-        // Portal routes require any signed-in user
-        if (path.startsWith('/servers/')) {
-          if (!user) {
-            return h.redirect('/sign-in').takeover()
-          }
+        // Browsing and content pages are public
+        if (path === '/' || path === '/servers' || path.startsWith('/guidance') || path.startsWith('/api-reference') || path === '/getting-started') {
           return h.continue
+        }
+
+        // Server detail pages are public (read-only)
+        if (path.match(/^\/servers\/[^/]+$/) ) {
+          return h.continue
+        }
+
+        const user = getCurrentUser(request)
+
+        // All other routes require a signed-in user
+        if (!user) {
+          return h.redirect('/sign-in').takeover()
+        }
+
+        // Admin routes additionally require the admin role
+        if (path.startsWith('/admin') && user.role !== 'admin') {
+          return h.redirect('/sign-in').takeover()
         }
 
         return h.continue

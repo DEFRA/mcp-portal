@@ -1,0 +1,140 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'Building an MCP server' %}
+{% set page = 'guidance' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">Building an MCP server</h1>
+
+        <p class="govuk-body-l">
+          Standards your MCP server must meet to be listed in the portal,
+          and how to submit it for evaluation.
+        </p>
+
+        <h2 class="govuk-heading-m">Transport support</h2>
+
+        <p class="govuk-body">
+          The portal supports two MCP transport types. Your server must implement at least one:
+        </p>
+
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Streamable HTTP</dt>
+            <dd class="govuk-summary-list__value">
+              An HTTPS endpoint that speaks the MCP protocol over HTTP.
+              This is the preferred transport for hosted services.
+              The portal records the URL and any required headers.
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Stdio (Docker)</dt>
+            <dd class="govuk-summary-list__value">
+              A container image that runs the MCP server locally.
+              The portal records the image identifier and environment variables.
+              Used when the server needs to run on the developer's machine.
+            </dd>
+          </div>
+        </dl>
+
+        <h2 class="govuk-heading-m">Authentication patterns</h2>
+
+        <p class="govuk-body">
+          Choose the authentication model that fits your upstream service:
+        </p>
+
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Self-service</dt>
+            <dd class="govuk-summary-list__value">
+              Users manage their own credentials (API tokens, personal access tokens).
+              The portal does not store any secrets — it directs users to the upstream
+              service's documentation. Suitable for services with existing developer
+              credential flows (e.g. SonarCloud).
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Third-party OAuth</dt>
+            <dd class="govuk-summary-list__value">
+              The portal brokers an OAuth connection between the user and the upstream
+              service. Access tokens are stored server-side and passed to the MCP server
+              at runtime. Suitable for services that require delegated access
+              (e.g. Mural, Jira).
+            </dd>
+          </div>
+        </dl>
+
+        <h2 class="govuk-heading-m">Sensitivity tiers</h2>
+
+        <p class="govuk-body">
+          If your server exposes resources with varying sensitivity levels, declare
+          access tiers so entitlements can be managed appropriately:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            <strong>Standard</strong> — resources the user has routine access to in the
+            upstream system. Default tier for most servers.
+          </li>
+          <li>
+            <strong>Sensitive</strong> — resources containing personal data, restricted
+            content, or data that requires additional audit controls. Users must be
+            explicitly entitled to this tier.
+          </li>
+        </ul>
+
+        <p class="govuk-body">
+          Servers with a single access level only need to declare one tier.
+        </p>
+
+        <h2 class="govuk-heading-m">Registry metadata</h2>
+
+        <p class="govuk-body">
+          When registering your server, you will need to provide:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>A unique server ID (reverse-domain format, e.g. <code>gov.defra.aice/my-server</code>)</li>
+          <li>Display name and description</li>
+          <li>Version number (semver)</li>
+          <li>Transport configuration (URL or Docker image)</li>
+          <li>Authentication type and any required headers</li>
+          <li>Access tier definitions</li>
+        </ul>
+
+        <p class="govuk-body">
+          The portal publishes this metadata via the
+          <a class="govuk-link" href="/api-reference">registry API</a>, conforming to the
+          <a class="govuk-link" href="https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json" target="_blank" rel="noreferrer noopener">MCP Registry v0.1 server schema</a>.
+        </p>
+
+        <h2 class="govuk-heading-m">Submitting for evaluation</h2>
+
+        <p class="govuk-body">
+          To propose a server for inclusion in the portal:
+        </p>
+
+        <ol class="govuk-list govuk-list--number">
+          <li>
+            Contact the AICE team via Slack
+            <a class="govuk-link" href="{{ aceSlackChannel }}">#ask-ace</a>.
+          </li>
+          <li>Include a link to the server's source repository.</li>
+          <li>Provide a brief description of the use case and target users.</li>
+          <li>Note any relevant security, licensing, or data sensitivity considerations.</li>
+        </ol>
+
+        <p class="govuk-body">
+          The AICE team will add your server to the Canary channel for pilot testing
+          and begin the <a class="govuk-link" href="/guidance/assessment">assessment process</a>.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

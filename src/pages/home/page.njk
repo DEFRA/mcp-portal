@@ -1,0 +1,60 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'Home' %}
+{% set page = 'home' %}
+
+{% block content %}
+  <div class="defra-hero">
+    <div class="govuk-width-container">
+      <h1 class="govuk-heading-xl">Digital Delivery MCP Portal</h1>
+      <p class="govuk-body-l">
+        Discover approved MCP servers, understand how they are assessed,
+        and connect them to your AI coding tools.
+      </p>
+    </div>
+  </div>
+
+  <div class="govuk-width-container">
+
+    <div class="govuk-grid-row govuk-!-margin-top-6">
+      <div class="govuk-grid-column-full">
+
+        <div class="defra-tile-grid" role="list">
+
+          <div class="defra-tile" role="listitem">
+            <h2 class="govuk-heading-m defra-tile__title">
+              <a class="defra-tile__link" href="/servers">Servers</a>
+            </h2>
+            <p class="govuk-body defra-tile__body">
+              Browse approved MCP servers and manage your access.
+              See what's available across the stable and canary channels.
+            </p>
+          </div>
+
+          <div class="defra-tile" role="listitem">
+            <h2 class="govuk-heading-m defra-tile__title">
+              <a class="defra-tile__link" href="/guidance">Guidance</a>
+            </h2>
+            <p class="govuk-body defra-tile__body">
+              How the portal works, what we look for when assessing servers,
+              and standards for building your own MCP integration.
+            </p>
+          </div>
+
+          <div class="defra-tile" role="listitem">
+            <h2 class="govuk-heading-m defra-tile__title">
+              <a class="defra-tile__link" href="/api-reference">API reference</a>
+            </h2>
+            <p class="govuk-body defra-tile__body">
+              Machine-readable registry API used by GitHub Copilot
+              for automated server allowlist enforcement.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

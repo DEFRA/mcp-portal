@@ -22,8 +22,8 @@
           </p>
 
           {{ govukButton({
-            text: "Continue to setup",
-            href: "/servers/" + urlId + "/setup"
+            text: "Continue",
+            href: "/servers/" + urlId
           }) }}
 
         {% else %}
@@ -42,7 +42,7 @@
           }) }}
 
           <p class="govuk-body">
-            <a class="govuk-link" href="/servers/{{ urlId }}/setup">Back to setup steps</a>
+            <a class="govuk-link" href="/servers/{{ urlId }}">Back to server</a>
           </p>
         {% endif %}
 

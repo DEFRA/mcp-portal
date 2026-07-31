@@ -16,22 +16,22 @@
 .defra-persona-card {
   display: block;
   position: relative;
-  border: 2px solid govuk-colour('mid-grey');
+  border: 2px solid #b1b4b6;
   padding: 16px;
   cursor: pointer;
-  background-color: govuk-colour('white');
-  transition: border-color 0.1s ease-out, background-color 0.1s ease-out, box-shadow 0.1s ease-out;
+  background-color: #ffffff;
+  transition: border-color 0.1s ease-out, background-color 0.1s ease-out;
 
   &:hover {
-    border-color: govuk-colour('black');
-    background-color: govuk-colour('light-grey');
+    border-color: #0b0c0c;
+    background-color: #f3f2f1;
   }
 
-  &:has(input:checked) {
-    border: 4px solid govuk-colour('black');
-    background-color: govuk-colour('light-grey');
-    box-shadow: inset 4px 0 0 0 govuk-colour('blue');
-    padding: 14px 14px 14px 12px;
+  &:has(input:checked),
+  &--selected {
+    border: 4px solid #1d70b8;
+    background-color: #f3f2f1;
+    padding: 14px;
   }
 
   &__inner {
@@ -41,7 +41,7 @@
 
   &__name {
     display: block;
-    color: govuk-colour('black');
+    color: #0b0c0c;
   }
 
   &__role {
@@ -50,6 +50,6 @@
 
   &__desc {
     display: block;
-    color: govuk-colour('secondary-text-colour');
+    color: #505a5f;
   }
 }

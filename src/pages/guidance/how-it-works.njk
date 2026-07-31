@@ -1,0 +1,135 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'How the portal works' %}
+{% set page = 'guidance' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">How the portal works</h1>
+
+        <h2 class="govuk-heading-m">What this portal does</h2>
+
+        <p class="govuk-body">
+          The MCP Portal manages access to approved Model Context Protocol (MCP) servers
+          for DDTS Digital Delivery teams. It serves two purposes:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            A human interface for developers to discover servers, request access,
+            link third-party accounts, and verify their connections work end-to-end.
+          </li>
+          <li>
+            A machine-readable registry API that AI coding assistants (such as GitHub Copilot)
+            query to enforce server allowlists automatically.
+          </li>
+        </ul>
+
+        <p class="govuk-body">
+          Servers listed here are reviewed and approved by the AI Capabilities and Enablement
+          (AICE) team. See <a class="govuk-link" href="/guidance/assessment">assessment criteria</a>
+          for what gets evaluated.
+        </p>
+
+        <h2 class="govuk-heading-m">Channels</h2>
+
+        <p class="govuk-body">
+          Every server in the portal belongs to a release channel:
+        </p>
+
+        <dl class="defra-channel-key">
+          <div class="defra-channel-key__row">
+            <dt class="defra-channel-key__term">
+              <strong class="govuk-tag govuk-tag--blue">Stable</strong>
+            </dt>
+            <dd class="defra-channel-key__desc">
+              Fully approved servers, safe for use across all DDTS Digital Delivery teams.
+            </dd>
+          </div>
+          <div class="defra-channel-key__row">
+            <dt class="defra-channel-key__term">
+              <strong class="govuk-tag govuk-tag--yellow">Canary</strong>
+            </dt>
+            <dd class="defra-channel-key__desc">
+              Includes all stable servers, plus servers currently under evaluation.
+              Available only to designated pilot teams.
+            </dd>
+          </div>
+        </dl>
+
+        <p class="govuk-body">
+          New servers always enter through the Canary channel and are promoted to Stable
+          once the AICE team completes evaluation.
+        </p>
+
+        <h2 class="govuk-heading-m">How GitHub Copilot uses the registry</h2>
+
+        <p class="govuk-body">
+          GitHub Copilot supports MCP server allowlist enforcement at the organisation level.
+          An organisation administrator sets a registry URL in their Copilot policy settings.
+          When the policy is set to <strong>Registry only</strong>, Copilot checks each configured
+          MCP server against the portal's approved list and flags any server whose ID is not listed.
+        </p>
+
+        <p class="govuk-body">
+          DDTS Digital Delivery runs two GitHub organisations — one for wider production use
+          and one for testing and evaluation. Each organisation's registry URL points at a
+          different channel:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            <strong>Production organisation</strong> — registry URL set to the
+            <strong class="govuk-tag govuk-tag--blue">Stable</strong> channel
+            (<code>/registry/stable/v0.1/servers</code>).
+          </li>
+          <li>
+            <strong>Testing organisation</strong> — registry URL set to the
+            <strong class="govuk-tag govuk-tag--yellow">Canary</strong> channel
+            (<code>/registry/canary/v0.1/servers</code>).
+          </li>
+        </ul>
+
+        <p class="govuk-body">
+          See the
+          <a class="govuk-link" href="https://docs.github.com/en/copilot/reference/mcp-allowlist-enforcement" target="_blank" rel="noreferrer noopener">GitHub Copilot MCP allowlist enforcement documentation</a>
+          for full details, or see our <a class="govuk-link" href="/api-reference">API reference</a>
+          for the endpoint specification.
+        </p>
+
+        <h2 class="govuk-heading-m">Connecting to a server</h2>
+
+        <p class="govuk-body">
+          When you sign in and select a server, the portal guides you through a three-step
+          diagnostic check:
+        </p>
+
+        <ol class="govuk-list govuk-list--number">
+          <li>
+            <strong>Check access entitlement</strong> — confirms you have permission to use the server
+            (managed via Entra ID groups, or self-service for some servers).
+          </li>
+          <li>
+            <strong>Link your account</strong> — for servers that use third-party authentication
+            (such as Mural or Jira), links your upstream account via OAuth.
+          </li>
+          <li>
+            <strong>Check MCP connection</strong> — verifies the full chain works end-to-end,
+            from your AI client through to the upstream service.
+          </li>
+        </ol>
+
+        <p class="govuk-body">
+          Once all checks pass, the server detail page provides the configuration you need
+          to add the server to your AI coding tool.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

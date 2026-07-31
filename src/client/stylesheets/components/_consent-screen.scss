@@ -1,0 +1,128 @@
+.consent-page {
+  min-height: 100vh;
+  background: govuk-colour("light-grey");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: govuk-spacing(6) govuk-spacing(3);
+}
+
+.consent-card {
+  background: #ffffff;
+  border: 1px solid govuk-colour("mid-grey");
+  border-radius: 4px;
+  max-width: 480px;
+  width: 100%;
+  padding: govuk-spacing(7);
+}
+
+.consent-card__provider-logo {
+  display: flex;
+  align-items: center;
+  gap: govuk-spacing(2);
+  margin-bottom: govuk-spacing(5);
+}
+
+.consent-card__provider-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: #ffffff;
+  flex-shrink: 0;
+
+  &--mural {
+    background: #ff6b35;
+  }
+
+  &--jira {
+    background: #0052cc;
+  }
+}
+
+.consent-card__provider-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: govuk-colour("black");
+  margin: 0;
+}
+
+.consent-card__divider {
+  border: 0;
+  border-top: 1px solid govuk-colour("mid-grey");
+  margin: govuk-spacing(4) 0;
+}
+
+.consent-card__requesting-app {
+  display: flex;
+  align-items: flex-start;
+  gap: govuk-spacing(3);
+  margin-bottom: govuk-spacing(4);
+}
+
+.consent-card__app-icon {
+  width: 48px;
+  height: 48px;
+  background: govuk-colour("blue");
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    fill: #ffffff;
+  }
+}
+
+.consent-card__permissions {
+  list-style: none;
+  padding: 0;
+  margin: govuk-spacing(3) 0;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: govuk-spacing(2);
+    padding: govuk-spacing(2) 0;
+    border-bottom: 1px solid govuk-colour("light-grey");
+    font-size: 16px;
+    color: govuk-colour("black");
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &::before {
+      content: "✓";
+      color: govuk-colour("green");
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+}
+
+.consent-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: govuk-spacing(2);
+  margin-top: govuk-spacing(5);
+}
+
+.consent-card__footer {
+  margin-top: govuk-spacing(4);
+  font-size: 14px;
+  color: govuk-colour("secondary-text-colour");
+  text-align: center;
+
+  a {
+    color: govuk-colour("blue");
+  }
+}

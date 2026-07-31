@@ -1,0 +1,92 @@
+{% extends "common/layout.njk" %}
+
+{% set pageTitle = 'Assessment criteria' %}
+{% set page = 'guidance' %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-!-margin-top-6 govuk-!-margin-bottom-8">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">Assessment criteria</h1>
+
+        <p class="govuk-body-l">
+          What the AICE team evaluates before promoting a server from Canary to Stable.
+        </p>
+
+        <h2 class="govuk-heading-m">The evaluation process</h2>
+
+        <p class="govuk-body">
+          All servers go through a two-stage process before becoming available to all
+          DDTS Digital Delivery teams:
+        </p>
+
+        <ol class="govuk-list govuk-list--number">
+          <li>
+            <strong>Canary.</strong> New servers are added to the Canary channel first.
+            At this stage they are available only to designated pilot teams while the
+            AICE team evaluates against the criteria below.
+          </li>
+          <li>
+            <strong>Stable.</strong> Once evaluation is complete and the server is approved,
+            it is promoted to the Stable channel and becomes available to all teams.
+          </li>
+        </ol>
+
+        <h2 class="govuk-heading-m">Security</h2>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Authentication model is clearly defined (self-service tokens or third-party OAuth)</li>
+          <li>No secrets or credentials are exposed in MCP tool responses</li>
+          <li>Data sensitivity tiers are declared and access is scoped accordingly</li>
+          <li>The server does not grant broader access than the user already has in the upstream system</li>
+          <li>Transport uses HTTPS (for streamable-http) or a trusted container image (for stdio)</li>
+        </ul>
+
+        <h2 class="govuk-heading-m">Licensing</h2>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>The server's licence permits use within a government organisation</li>
+          <li>Any upstream service accessed has appropriate licensing in place for DDTS</li>
+          <li>No copyleft dependencies that would conflict with our deployment model</li>
+        </ul>
+
+        <h2 class="govuk-heading-m">Supportability</h2>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>An identified owner or team is responsible for the server's operation</li>
+          <li>The server has a documented support channel or contact point</li>
+          <li>Health checks and monitoring are in place (or can be added)</li>
+          <li>The MCP server specification version is current and maintained</li>
+          <li>Breaking changes follow a deprecation process</li>
+        </ul>
+
+        <h2 class="govuk-heading-m">Data access and sensitivity</h2>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Resources exposed by the server are classified into sensitivity tiers</li>
+          <li>Standard tier: resources the user already has routine access to</li>
+          <li>Sensitive tier: resources containing personal data or restricted content,
+              with additional controls and audit logging</li>
+          <li>Access level assignments are managed through Entra ID groups where possible</li>
+        </ul>
+
+        <h2 class="govuk-heading-m">Timeline</h2>
+
+        <p class="govuk-body">
+          There is no fixed timeline for evaluation. The AICE team aims to complete
+          initial assessment within 2 weeks of a server entering Canary. Servers that
+          require changes will stay in Canary until issues are resolved.
+        </p>
+
+        <p class="govuk-body">
+          To propose a server for evaluation, see
+          <a class="govuk-link" href="/guidance/building-servers">building an MCP server</a>.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

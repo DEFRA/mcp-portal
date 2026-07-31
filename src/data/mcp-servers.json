@@ -70,7 +70,13 @@
       "upstreamService": "Mural",
       "accessMailbox": "aice@defra.gov.uk",
       "oauthProvider": "Mural",
-      "oauthConsentUrl": "/servers/gov.defra.aice~mural-mcp/connect/callback?simulated=true",
+      "oauthConsentUrl": "/servers/gov.defra.aice~mural-mcp/connect/consent",
+      "consentPermissions": [
+        "Read boards you are a member of",
+        "Read sticky notes and their content",
+        "Read comments and reactions",
+        "View workspace membership"
+      ],
       "tiers": [
         {
           "id": "standard",
@@ -112,7 +118,13 @@
       "upstreamService": "Jira",
       "accessMailbox": "aice@defra.gov.uk",
       "oauthProvider": "Jira",
-      "oauthConsentUrl": "/servers/gov.defra.aice~jira-mcp/connect/callback?simulated=true",
+      "oauthConsentUrl": "/servers/gov.defra.aice~jira-mcp/connect/consent",
+      "consentPermissions": [
+        "Read projects you have access to",
+        "Read issues and their fields",
+        "Read comments and attachments",
+        "Read sprint and board data"
+      ],
       "tiers": [
         {
           "id": "standard",

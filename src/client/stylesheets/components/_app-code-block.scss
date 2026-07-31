@@ -1,0 +1,14 @@
+.app-code-block {
+  background-color: govuk-colour("light-grey");
+  border-left: 4px solid govuk-colour("mid-grey");
+  padding: govuk-spacing(3) govuk-spacing(4);
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+
+  code {
+    background: none;
+    padding: 0;
+  }
+}

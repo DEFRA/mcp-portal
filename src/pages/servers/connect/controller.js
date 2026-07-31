@@ -2,6 +2,25 @@ import { statusCodes } from '../../../constants/status-codes.js'
 import { resolveServerContext, serverBreadcrumbs } from '../helpers.js'
 import { simulateConnectSuccess } from '../../../services/portal.js'
 
+async function getConsent (request, h) {
+  const { server, serverId } = await resolveServerContext(request)
+
+  if (!server) {
+    return h.response({ message: `Server '${serverId}' not found` }).code(statusCodes.HTTP_STATUS_NOT_FOUND)
+  }
+
+  if (server.portal?.authType !== 'third-party') {
+    return h.redirect(`/servers/${server.id.replace(/\//g, '~')}`)
+  }
+
+  const urlId = server.id.replace(/\//g, '~')
+
+  return h.view('servers/connect/consent.njk', {
+    server,
+    urlId
+  }).code(statusCodes.HTTP_STATUS_OK)
+}
+
 async function getConnect (request, h) {
   const { server, state, serverId } = await resolveServerContext(request)
 
@@ -10,11 +29,11 @@ async function getConnect (request, h) {
   }
 
   if (server.portal?.authType !== 'third-party') {
-    return h.redirect(`/servers/${server.id.replace(/\//g, '~')}/setup`)
+    return h.redirect(`/servers/${server.id.replace(/\//g, '~')}`)
   }
 
   if (!state.entitled) {
-    return h.redirect(`/servers/${server.id.replace(/\//g, '~')}/setup`)
+    return h.redirect(`/servers/${server.id.replace(/\//g, '~')}`)
   }
 
   const urlId = server.id.replace(/\//g, '~')
@@ -58,4 +77,4 @@ async function getConnectCallback (request, h) {
   }).code(statusCodes.HTTP_STATUS_OK)
 }
 
-export { getConnect, getConnectCallback }
+export { getConsent, getConnect, getConnectCallback }
