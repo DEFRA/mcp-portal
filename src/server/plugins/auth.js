@@ -23,7 +23,7 @@ const authPlugin = {
         }
 
         // Server detail pages are public (read-only)
-        if (path.match(/^\/servers\/[^/]+$/) ) {
+        if (path.match(/^\/servers\/[^/]+$/)) {
           return h.continue
         }
 
