@@ -33,6 +33,27 @@
     "updatedAt": "2025-04-28T00:00:00Z"
   },
   {
+    "id": "com.microsoft/playwright",
+    "title": "Playwright MCP Server",
+    "description": "Browser automation and web testing tools for running Playwright actions from an AI agent.",
+    "version": "latest",
+    "websiteUrl": "https://github.com/microsoft/playwright-mcp",
+    "transports": [
+      {
+        "type": "stdio",
+        "package": {
+          "registryType": "docker",
+          "identifier": "mcp/playwright",
+          "runtimeHint": "docker"
+        }
+      }
+    ],
+    "channel": "stable",
+    "status": "active",
+    "publishedAt": "2026-08-24T00:00:00Z",
+    "updatedAt": "2026-08-24T00:00:00Z"
+  },
+  {
     "id": "gov.defra.aice/mural-mcp",
     "title": "Mural MCP Server",
     "description": "PoC MCP server to serve Mural boards in a LLM friendly format",
